@@ -76,6 +76,7 @@
   .top-bar {
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     padding: 8px 14px; background: rgba(0,0,0,0.45); border-bottom: 2px solid rgba(255,255,255,0.1);
+    flex-shrink: 0;
   }
   .profile-pill {
     display: flex; align-items: center; gap: 10px;
@@ -88,7 +89,8 @@
   }
 
   .lobby-main {
-    flex: 1; display: grid; grid-template-columns: 300px 1fr 285px; gap: 12px;
+    flex: 1; min-height: 0;
+    display: grid; grid-template-columns: 300px 1fr 285px; gap: 12px;
     padding: 12px; overflow: hidden;
   }
   @media (max-width: 880px) {
@@ -99,22 +101,34 @@
     background: rgba(15, 23, 42, 0.85); border: 3px solid #000; border-radius: 18px;
     padding: 12px; display: flex; flex-direction: column; gap: 8px;
     box-shadow: 0 6px 0 rgba(0,0,0,0.4);
+    min-height: 0; max-height: 100%;
   }
   .panel-title {
     font-size: 15px; color: #38bdf8; text-shadow: 0 2px 0 #000;
     border-bottom: 2px solid rgba(255,255,255,0.1); padding-bottom: 5px;
     display: flex; justify-content: space-between; align-items: center;
+    flex-shrink: 0;
   }
 
+  /* 18体スクロール完全対応 */
   .brawler-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; overflow-y: auto; padding-right: 2px;
+    flex: 1; min-height: 0;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    overflow-y: auto; padding-right: 4px; align-content: start;
+    -webkit-overflow-scrolling: touch;
   }
+  .brawler-grid::-webkit-scrollbar { width: 6px; }
+  .brawler-grid::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+  @media (max-width: 880px) {
+    .brawler-grid { max-height: 240px; }
+  }
+
   .brawler-card {
     background: #1e293b; border: 3px solid #000; border-radius: 14px;
     padding: 7px; text-align: center; cursor: pointer; transition: 0.1s; position: relative;
   }
   .brawler-card.selected {
-    border-color: #facc15; background: #2e3b55; transform: scale(1.03);
+    border-color: #facc15; background: #2e3b55; transform: scale(1.02);
     box-shadow: 0 0 12px rgba(250, 204, 21, 0.5);
   }
   .lv-badge {
@@ -122,7 +136,7 @@
     font-size: 10px; padding: 1px 5px; border-radius: 6px; border: 1.5px solid #000;
   }
   .new-badge {
-    position: absolute; top: -5px; right: -4px; background: #ec4899; color: #fff;
+    position: absolute; top: -4px; right: -3px; background: #ec4899; color: #fff;
     font-size: 9px; padding: 2px 5px; border-radius: 6px; border: 1.5px solid #000;
   }
   .brawler-avatar {
@@ -132,55 +146,55 @@
 
   .center-stage {
     display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-    position: relative; padding: 8px;
+    position: relative; padding: 8px; overflow-y: auto;
   }
   .room-banner {
     background: rgba(0,0,0,0.6); border: 2px solid #facc15; border-radius: 14px;
-    padding: 6px 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+    padding: 6px 12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
   }
-  .room-code-text { font-size: 19px; color: #facc15; letter-spacing: 2px; }
+  .room-code-text { font-size: 18px; color: #facc15; letter-spacing: 2px; }
   .hero-preview {
     text-align: center; background: radial-gradient(circle, rgba(56,189,248,0.25) 0%, transparent 70%);
-    padding: 8px; border-radius: 24px; width: 100%;
+    padding: 6px; border-radius: 24px; width: 100%;
   }
   .hero-circle {
-    width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 6px;
+    width: 82px; height: 82px; border-radius: 50%; margin: 0 auto 4px;
     border: 4px solid #000; display: flex; align-items: center; justify-content: center;
-    font-size: 44px; box-shadow: 0 8px 0 rgba(0,0,0,0.5); animation: float 2.2s ease-in-out infinite;
+    font-size: 40px; box-shadow: 0 8px 0 rgba(0,0,0,0.5); animation: float 2.2s ease-in-out infinite;
   }
   @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
 
-  .stat-bars { display: flex; justify-content: center; gap: 6px; margin-top: 6px; font-size: 11px; flex-wrap: wrap; }
-  .stat-chip { background: #0f172a; border: 2px solid #334155; padding: 3px 8px; border-radius: 8px; }
+  .stat-bars { display: flex; justify-content: center; gap: 5px; margin-top: 4px; font-size: 11px; flex-wrap: wrap; }
+  .stat-chip { background: #0f172a; border: 2px solid #334155; padding: 2px 7px; border-radius: 8px; }
 
   /* ブロスタパスバー */
   .pass-bar-box {
     width: 100%; background: #0f172a; border: 2px solid #000; border-radius: 12px;
-    padding: 6px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 5px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     cursor: pointer;
   }
   .pass-progress-bg {
-    flex: 1; height: 12px; background: #1e293b; border-radius: 6px; border: 1.5px solid #000; overflow: hidden;
+    flex: 1; height: 11px; background: #1e293b; border-radius: 6px; border: 1.5px solid #000; overflow: hidden;
   }
   .pass-progress-fill {
     height: 100%; background: linear-gradient(90deg, #facc15, #f97316); width: 40%;
   }
 
-  .member-list { display: flex; flex-direction: column; gap: 5px; max-height: 105px; overflow-y: auto; }
+  .member-list { display: flex; flex-direction: column; gap: 4px; max-height: 115px; overflow-y: auto; flex-shrink: 0; }
   .member-item {
     display: flex; justify-content: space-between; align-items: center;
-    background: #1e293b; padding: 5px 8px; border-radius: 10px; border: 2px solid #000; font-size: 12px;
+    background: #1e293b; padding: 4px 8px; border-radius: 10px; border: 2px solid #000; font-size: 12px;
   }
   .chat-box {
-    flex: 1; background: #090d16; border: 2px solid #334155; border-radius: 10px;
-    padding: 8px; overflow-y: auto; font-size: 12px; display: flex; flex-direction: column; gap: 4px; min-height: 85px;
+    flex: 1; min-height: 70px; background: #090d16; border: 2px solid #334155; border-radius: 10px;
+    padding: 8px; overflow-y: auto; font-size: 12px; display: flex; flex-direction: column; gap: 4px;
   }
-  .quick-chats { display: flex; flex-wrap: wrap; gap: 4px; }
+  .quick-chats { display: flex; flex-wrap: wrap; gap: 4px; flex-shrink: 0; }
   .qchat-btn {
     background: #334155; border: 1px solid #475569; color: #fff; font-size: 11px;
     padding: 3px 6px; border-radius: 6px; cursor: pointer;
   }
-  .chat-input-row { display: flex; gap: 4px; }
+  .chat-input-row { display: flex; gap: 4px; flex-shrink: 0; }
   .chat-input-row input {
     flex: 1; background: #1e293b; border: 2px solid #334155; color: #fff;
     padding: 5px 8px; border-radius: 8px; font-size: 12px;
@@ -195,7 +209,7 @@
   }
   .gem-counter {
     display: flex; gap: 12px; background: rgba(0,0,0,0.75); border: 3px solid #000;
-    padding: 6px 16px; border-radius: 16px; font-size: 18px;
+    padding: 6px 16px; border-radius: 16px; font-size: 17px;
   }
   .countdown-banner {
     position: absolute; top: 58px; left: 50%; transform: translateX(-50%);
@@ -304,7 +318,6 @@
   </div>
 
   <div class="admin-grid">
-    <!-- アカウント新規作成 -->
     <div class="admin-card">
       <h3 style="color:#4ade80;">➕ アカウント新規作成</h3>
       <input id="admNewId" placeholder="名前 (ID)">
@@ -313,7 +326,6 @@
       <button class="brawl-btn btn-green" style="padding:9px; font-size:14px;" onclick="adminCreateUser()">アカウントを作成する</button>
     </div>
 
-    <!-- ゲームバランス即時調整 -->
     <div class="admin-card">
       <h3 style="color:#38bdf8;">🛠️ ゲームバランス調整</h3>
       <label style="font-size:13px;">全体攻撃力倍率: <b id="atkMultLabel">1.0</b>倍
@@ -324,13 +336,11 @@
       </label>
     </div>
 
-    <!-- 登録アカウント一覧（BAN・削除・通貨付与） -->
     <div class="admin-card" style="grid-column: 1 / -1;">
       <h3 style="color:#facc15;">👥 登録アカウント管理（BAN / 削除 / コイン・エメラルド付与）</h3>
       <div id="adminUserList" style="display:flex; flex-direction:column; gap:6px; max-height:240px; overflow-y:auto;"></div>
     </div>
 
-    <!-- 要望・バグ報告一覧 -->
     <div class="admin-card" style="grid-column: 1 / -1;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <h3 style="color:#c084fc;">📥 届いた要望・バグ一覧 (<span id="fbTotalCount">0</span>件)</h3>
@@ -341,7 +351,7 @@
   </div>
 </div>
 
-<!-- 3. ロビー画面（通常プレイヤー用：管理者ボタンなし） -->
+<!-- 3. ロビー画面 -->
 <div id="lobbyScreen" class="screen">
   <div class="top-bar">
     <div class="profile-pill" style="cursor:pointer;" onclick="openTrophyModal()">
@@ -350,12 +360,13 @@
         <div id="dispName" style="color:#fff;">プレイヤー</div>
         <div style="font-size:10px; color:#94a3b8;">生徒番号: <span id="dispStudentNo">-</span></div>
       </div>
-      <div style="color:#facc15; margin-left:6px;">🏆 <span id="trophyCount">1250</span></div>
+      <div style="color:#facc15; margin-left:6px;">🏆 <span id="trophyCount">1000</span></div>
     </div>
 
     <div class="currency-bar">
       <div class="curr-pill" style="color:#facc15;">🪙 <span id="coinCount">500</span></div>
       <div class="curr-pill" style="color:#4ade80;">💎 <span id="gemCount">50</span></div>
+      <div class="curr-pill" style="color:#f472b6;">⚡ <span id="ppCount">100</span></div>
       <button class="brawl-btn btn-yellow" style="padding:6px 10px; font-size:12px;" onclick="openShop()">🛒 ショップ</button>
       <button class="brawl-btn btn-purple" style="padding:6px 10px; font-size:12px;" onclick="openPassModal()">🎫 ブロスタパス</button>
       <button class="brawl-btn btn-green" style="padding:6px 10px; font-size:12px;" onclick="openTrophyModal()">🏆 トロフィー報酬</button>
@@ -369,22 +380,24 @@
   </div>
 
   <div class="lobby-main">
+    <!-- 左パネル：18体スクロール一覧 -->
     <div class="panel">
-      <div class="panel-title">🔥 ブロウラー (18体)</div>
+      <div class="panel-title">🔥 ブロウラー (18体) <span style="font-size:11px; color:#94a3b8;">↕ スクロール可</span></div>
       <div class="brawler-grid" id="brawlerGrid"></div>
     </div>
 
+    <!-- 中央パネル -->
     <div class="panel center-stage">
       <div class="room-banner">
         <div>ルーム: <span class="room-code-text" id="roomCodeDisplay">-----</span></div>
-        <button class="brawl-btn btn-blue" style="padding:4px 9px; font-size:11px;" onclick="createRoom()">部屋作成</button>
-        <button class="brawl-btn btn-purple" style="padding:4px 9px; font-size:11px;" onclick="joinRoomPrompt()">コード入力</button>
-        <button class="brawl-btn btn-green" style="padding:4px 9px; font-size:11px;" onclick="copyRoomInfo()">🔗 招待</button>
+        <button class="brawl-btn btn-blue" style="padding:4px 8px; font-size:11px;" onclick="createRoom()">部屋作成</button>
+        <button class="brawl-btn btn-purple" style="padding:4px 8px; font-size:11px;" onclick="joinRoomPrompt()">コード入力</button>
+        <button class="brawl-btn btn-green" style="padding:4px 8px; font-size:11px;" onclick="copyRoomInfo()">🔗 招待</button>
       </div>
 
       <div class="hero-preview">
         <div class="hero-circle" id="heroIcon">🚀</div>
-        <h2 id="heroName" style="font-size:24px; color:#facc15; text-shadow:0 2px 0 #000;">キム <span id="heroLvText" style="font-size:14px; color:#38bdf8;">Lv.1</span></h2>
+        <h2 id="heroName" style="font-size:22px; color:#facc15; text-shadow:0 2px 0 #000;">キム <span id="heroLvText" style="font-size:14px; color:#38bdf8;">Lv.1</span></h2>
         <p id="heroRole" style="font-size:12px; color:#94a3b8;">ランチャー / ミサイル</p>
         <div class="stat-bars">
           <div class="stat-chip">❤️ HP: <span id="statHp">3600</span></div>
@@ -392,10 +405,10 @@
           <div class="stat-chip">⏱️ リロード: <span id="statReload">2.5</span>秒</div>
           <div class="stat-chip">⚡ 必殺: <span id="statSuper">クアッドミサイル</span></div>
         </div>
-        <div style="margin-top:8px;">
-          <button class="brawl-btn btn-green" style="padding:6px 14px; font-size:12px;" onclick="upgradeBrawler()" id="upgradeBtn">⬆️ パワーアップ (🪙 100)</button>
+        <div style="margin-top:6px;">
+          <button class="brawl-btn btn-green" style="padding:5px 14px; font-size:12px;" onclick="upgradeBrawler()" id="upgradeBtn">⬆️ パワーアップ (🪙 100)</button>
         </div>
-        <p id="heroDesc" style="font-size:11px; color:#cbd5e1; margin-top:6px;"></p>
+        <p id="heroDesc" style="font-size:11px; color:#cbd5e1; margin-top:5px;"></p>
       </div>
 
       <!-- ブロスタパス進行バー -->
@@ -405,17 +418,28 @@
         <span style="font-size:11px; color:#38bdf8; white-space:nowrap;"><b id="passTokenDisp">0</b>/100</span>
       </div>
 
-      <div style="width:100%; display:flex; gap:10px; align-items:center;">
-        <select id="modeSelect" style="background:#1e293b; color:#fff; border:3px solid #000; border-radius:12px; padding:11px; font-family:inherit; font-size:14px;">
-          <option value="gem">💎 エメラルドハント (3vs3)</option>
-          <option value="showdown">☠️ バトルロイヤル (6人)</option>
-        </select>
-        <button class="brawl-btn btn-yellow" style="flex:1; padding:13px; font-size:20px;" onclick="startMatch()">バトル開始！</button>
+      <!-- モード＆5種類のマップ選択＆スタートボタン -->
+      <div style="width:100%; display:flex; flex-direction:column; gap:6px;">
+        <div style="display:flex; gap:6px;">
+          <select id="modeSelect" style="flex:1; background:#1e293b; color:#fff; border:3px solid #000; border-radius:12px; padding:8px; font-family:inherit; font-size:13px;">
+            <option value="gem">💎 エメラルドハント (3vs3)</option>
+            <option value="showdown">☠️ バトルロイヤル (6人)</option>
+          </select>
+          <select id="mapSelect" style="flex:1; background:#1e293b; color:#fff; border:3px solid #000; border-radius:12px; padding:8px; font-family:inherit; font-size:13px;">
+            <option value="0">🏜️ マップ1: こうやのとりで</option>
+            <option value="1">🌿 マップ2: しんりょくのめいきゅう</option>
+            <option value="2">🏛️ マップ3: こだいのいせき</option>
+            <option value="3">🌋 マップ4: かざんの火口</option>
+            <option value="4">❄️ マップ5: こおりのせつげん</option>
+          </select>
+        </div>
+        <button class="brawl-btn btn-yellow" style="width:100%; padding:11px; font-size:20px;" onclick="startMatch()">バトル開始！(1人でも複数でもOK)</button>
       </div>
     </div>
 
+    <!-- 右パネル：ルーム＆チャット -->
     <div class="panel">
-      <div class="panel-title">👥 ルーム & チャット</div>
+      <div class="panel-title">👥 ルーム (<span id="roomPlayerCount">1</span>/6人)</div>
       <div class="member-list" id="memberList"></div>
       <div class="chat-box" id="chatBox"></div>
       <div class="quick-chats">
@@ -466,21 +490,21 @@
     <div class="item-card" style="border-color:#4ade80;">
       <div>
         <div style="font-size:15px; color:#4ade80;">🎁 デイリー無料ギフト</div>
-        <div style="font-size:11px; color:#cbd5e1;">1日1回無料でコイン100枚＆エメラルド10個！</div>
+        <div style="font-size:11px; color:#cbd5e1;">1日1回無料でコイン80枚＆エメラルド5個！</div>
       </div>
       <button class="brawl-btn btn-green" style="padding:8px 14px; font-size:13px;" onclick="claimDailyGift()" id="dailyGiftBtn">受け取る！</button>
     </div>
     <div class="item-card">
       <div>
         <div style="font-size:15px; color:#facc15;">⭐ スタードロップ</div>
-        <div style="font-size:11px; color:#cbd5e1;">コインやエメラルドがランダムで当たる！</div>
+        <div style="font-size:11px; color:#cbd5e1;">パワーポイントや少量のエメラルド・コインが当たる！</div>
       </div>
       <button class="brawl-btn btn-yellow" style="padding:8px 14px; font-size:13px;" onclick="buyStarDrop()">開ける (🪙 150)</button>
     </div>
     <div class="item-card">
       <div>
         <div style="font-size:15px; color:#c084fc;">📦 メガボックス</div>
-        <div style="font-size:11px; color:#cbd5e1;">エメラルドで大量のコインを一気に獲得！</div>
+        <div style="font-size:11px; color:#cbd5e1;">エメラルドでコイン500枚＆パワーポイント獲得！</div>
       </div>
       <button class="brawl-btn btn-purple" style="padding:8px 14px; font-size:13px;" onclick="buyMegaBox()">購入 (💎 30)</button>
     </div>
@@ -502,7 +526,7 @@
 <div class="modal-overlay" id="trophyModal">
   <div class="modal-box" style="border-color:#4ade80;">
     <h2 style="color:#4ade80; text-shadow:0 2px 0 #000;">🏆 トロフィーロード報酬</h2>
-    <p style="font-size:12px; color:#cbd5e1;">バトルに勝利してトロフィーを増やすと豪華報酬をゲット！</p>
+    <p style="font-size:12px; color:#cbd5e1;">バトルに勝利してトロフィーを増やすと報酬をゲット！</p>
     <div id="trophyTrackList" style="display:flex; flex-direction:column; gap:8px; max-height:300px; overflow-y:auto;"></div>
     <button class="brawl-btn btn-red" style="padding:8px; font-size:14px;" onclick="closeModals()">閉じる</button>
   </div>
@@ -534,6 +558,7 @@
       <span style="color:#38bdf8;">味方 💎 <b id="blueGems">0</b></span>
       <span>|</span>
       <span style="color:#f87171;">敵 💎 <b id="redGems">0</b></span>
+      <span id="hudMapName" style="font-size:12px; color:#facc15; margin-left:6px;"></span>
     </div>
   </div>
   <div class="countdown-banner" id="countdownBanner">カウントダウン: 15秒</div>
@@ -559,7 +584,7 @@
   <div class="result-overlay" id="resultOverlay">
     <h1 id="resultTitle" style="font-size:48px; color:#facc15; text-shadow:0 4px 0 #000;">VICTORY!</h1>
     <p id="starPlayerText" style="font-size:20px; color:#38bdf8;">⭐ STAR PLAYER: プレイヤー</p>
-    <p id="rewardText" style="font-size:16px; color:#4ade80;">報酬: +60 🪙 / +5 💎 / +50 トークン</p>
+    <p id="rewardText" style="font-size:16px; color:#4ade80;">報酬: +50 🪙 / +3 💎 / +50 トークン</p>
     <button class="brawl-btn btn-yellow" style="padding:14px 32px; font-size:20px;" onclick="exitMatch()">ロビーに戻る</button>
   </div>
 </div>
@@ -597,8 +622,7 @@ function toggleAimGuide() {
 function updateJoySize() {
   const val = document.getElementById('joySizeSlider').value;
   document.getElementById('joySizeLabel').textContent = val;
-  const scale = val / 100;
-  document.getElementById('joyZone').style.transform = `scale(${scale})`;
+  document.getElementById('joyZone').style.transform = `scale(${val / 100})`;
 }
 
 // ==========================================
@@ -632,7 +656,7 @@ function handleRegister() {
 
   db[id] = {
     id, pw, studentNo, banned: false,
-    trophies: 1000, coins: 500, gems: 50,
+    trophies: 1000, coins: 400, gems: 30, pp: 100,
     tokens: 0, claimedTiers: [], claimedTrophies: [], lastDaily: '',
     levels: {}
   };
@@ -646,11 +670,10 @@ function handleLogin() {
   const id = document.getElementById('loginId').value.trim();
   const pw = document.getElementById('loginPw').value.trim();
 
-  // ★ 管理者専用認証チェック
   if (id === ADMIN_ID && pw === ADMIN_PASS) {
     currentUser = {
       id: ADMIN_ID, pw: ADMIN_PASS, studentNo: 'ADMIN', banned: false,
-      trophies: 9999, coins: 99999, gems: 9999, tokens: 0, claimedTiers: [], claimedTrophies: [], levels: {}, isAdmin: true
+      trophies: 9999, coins: 99999, gems: 9999, pp: 9999, tokens: 0, claimedTiers: [], claimedTrophies: [], levels: {}, isAdmin: true
     };
     document.getElementById('authScreen').classList.remove('active');
     document.getElementById('adminScreen').classList.add('active');
@@ -666,6 +689,7 @@ function handleLogin() {
   if (u.banned) { alert('⛔ このアカウントは管理者によってBAN（利用停止）されています。'); return; }
 
   if (u.tokens === undefined) u.tokens = 0;
+  if (u.pp === undefined) u.pp = 100;
   if (!u.claimedTiers) u.claimedTiers = [];
   if (!u.claimedTrophies) u.claimedTrophies = [];
   currentUser = u;
@@ -681,7 +705,7 @@ function loginAsGuest() {
   currentUser = {
     id: 'ゲスト_' + Math.floor(100 + Math.random()*900),
     pw: '', studentNo: 'ゲスト', banned: false,
-    trophies: 1000, coins: 500, gems: 50, tokens: 0, claimedTiers: [], claimedTrophies: [], levels: {}, isGuest: true
+    trophies: 1000, coins: 400, gems: 30, pp: 100, tokens: 0, claimedTiers: [], claimedTrophies: [], levels: {}, isGuest: true
   };
   enterLobbyAfterAuth();
 }
@@ -718,6 +742,7 @@ function updateCurrencyUI() {
   document.getElementById('trophyCount').textContent = currentUser.trophies;
   document.getElementById('coinCount').textContent = currentUser.coins;
   document.getElementById('gemCount').textContent = currentUser.gems;
+  document.getElementById('ppCount').textContent = currentUser.pp || 0;
 
   const tier = Math.floor((currentUser.tokens || 0) / 100) + 1;
   const rem = (currentUser.tokens || 0) % 100;
@@ -727,7 +752,7 @@ function updateCurrencyUI() {
 }
 
 // ==========================================
-// ブロウラーデータ（漢字完全廃止・全18体！）
+// ブロウラーデータ（全18体・カタカナ統一）
 // ==========================================
 let adminAtkMult = 1.0;
 let adminRelMult = 1.0;
@@ -768,6 +793,7 @@ function getScaledStats(b, lv) {
   };
 }
 
+// 複数人同時出撃用 BroadcastChannel
 const bc = new BroadcastChannel('brawl_arena_room');
 bc.onmessage = (e) => {
   const d = e.data;
@@ -775,13 +801,20 @@ bc.onmessage = (e) => {
   if (d.type === 'chat') appendChat(d.sender, d.text);
   if (d.type === 'join') {
     if (!members.find(m => m.name === d.name)) {
-      members.push({ name: d.name, brawler: d.brawler, isBot: false });
+      members.push({ name: d.name, brawlerId: d.brawlerId, brawler: d.brawler, isBot: false });
       renderMembers();
       bc.postMessage({ type:'sync', room: roomCode, members });
     }
   }
+  if (d.type === 'brawler_change') {
+    const m = members.find(x => x.name === d.name);
+    if (m) { m.brawler = d.brawler; m.brawlerId = d.brawlerId; renderMembers(); }
+  }
   if (d.type === 'sync') { members = d.members; renderMembers(); }
-  if (d.type === 'start') { launchGame(d.mode); }
+  if (d.type === 'start') {
+    members = d.members || members;
+    launchGame(d.mode, d.mapIdx);
+  }
 };
 
 function initLobby() {
@@ -801,6 +834,13 @@ function initLobby() {
     div.onclick = () => {
       selectedBrawler = b;
       playTone(520, 'triangle', 0.08);
+      const me = members.find(m => m.name === currentUser.id);
+      if (me) {
+        me.brawler = b.name;
+        me.brawlerId = b.id;
+        renderMembers();
+        bc.postMessage({ type:'brawler_change', room: roomCode, name: currentUser.id, brawler: b.name, brawlerId: b.id });
+      }
       initLobby();
       updateHeroPreview();
     };
@@ -859,7 +899,7 @@ function upgradeBrawler() {
 }
 
 // ==========================================
-// ショップ・デイリーギフト・ブロスタパス・トロフィーロード
+// ショップ・スタードロップ（コイン儲かりすぎ防止調整済み）
 // ==========================================
 function openShop() {
   const today = new Date().toDateString();
@@ -878,13 +918,13 @@ function claimDailyGift() {
   const today = new Date().toDateString();
   if (currentUser.lastDaily === today) { alert('本日の無料ギフトはすでに受け取り済みです！'); return; }
   currentUser.lastDaily = today;
-  currentUser.coins += 100;
-  currentUser.gems += 10;
+  currentUser.coins += 80;
+  currentUser.gems += 5;
   syncUserSave();
   updateCurrencyUI();
   openShop();
   playTone(880, 'sine', 0.2);
-  alert('🎁 デイリーギフト獲得！コイン 100枚 ＆ エメラルド 10個 をゲットしました！');
+  alert('🎁 デイリーギフト獲得！コイン 80枚 ＆ エメラルド 5個 をゲットしました！');
 }
 
 function buyStarDrop() {
@@ -892,42 +932,46 @@ function buyStarDrop() {
   currentUser.coins -= 150;
   const roll = Math.random();
   let msg = '';
-  if (roll < 0.45) {
-    currentUser.coins += 250;
-    msg = '🎉 スーパーレア！コイン 250枚 を獲得！';
-  } else if (roll < 0.8) {
-    currentUser.gems += 25;
-    msg = '✨ ハイパーレア！エメラルド 25個 を獲得！';
+  // 基本的にコインは当たらない（パワーポイントや少量のエメラルド中心）。当たっても元値150より少ない額のみ
+  if (roll < 0.60) {
+    const ppGain = 40 + Math.floor(Math.random() * 30);
+    currentUser.pp = (currentUser.pp || 0) + ppGain;
+    msg = `⚡ レア！パワーポイント ${ppGain} を獲得！（コインはハズレ）`;
+  } else if (roll < 0.85) {
+    const gemGain = 4 + Math.floor(Math.random() * 5);
+    currentUser.gems += gemGain;
+    msg = `✨ スーパーレア！エメラルド ${gemGain}個 を獲得！`;
   } else {
-    currentUser.coins += 600;
-    currentUser.gems += 50;
-    msg = '🌈 レジェンドレア！！コイン 600枚 ＆ エメラルド 50個 を大獲得！！';
+    const smallCoin = 45 + Math.floor(Math.random() * 35);
+    currentUser.coins += smallCoin;
+    msg = `🪙 ボーナス！コイン ${smallCoin}枚 を獲得！`;
   }
   syncUserSave();
   updateCurrencyUI();
-  playTone(880, 'triangle', 0.25);
+  playTone(760, 'triangle', 0.22);
   alert(msg);
 }
 
 function buyMegaBox() {
   if (currentUser.gems < 30) { alert('エメラルドが足りません！（30 💎 必要）'); return; }
   currentUser.gems -= 30;
-  currentUser.coins += 800;
+  currentUser.coins += 500;
+  currentUser.pp = (currentUser.pp || 0) + 120;
   syncUserSave();
   updateCurrencyUI();
   playTone(660, 'sine', 0.15);
-  alert('📦 メガボックス開封！コイン 800枚 を獲得しました！');
+  alert('📦 メガボックス開封！コイン 500枚 ＆ パワーポイント 120 を獲得！');
 }
 
 const PASS_REWARDS = [
-  { tier: 1, type: 'coin', amount: 150, label: '🪙 コイン 150枚' },
-  { tier: 2, type: 'gem',  amount: 15,  label: '💎 エメラルド 15個' },
-  { tier: 3, type: 'coin', amount: 300, label: '🪙 コイン 300枚' },
-  { tier: 4, type: 'gem',  amount: 25,  label: '💎 エメラルド 25個' },
-  { tier: 5, type: 'coin', amount: 500, label: '🪙 コイン 500枚' },
-  { tier: 6, type: 'gem',  amount: 40,  label: '💎 エメラルド 40個' },
-  { tier: 7, type: 'coin', amount: 800, label: '🪙 コイン 800枚' },
-  { tier: 8, type: 'gem',  amount: 60,  label: '💎 エメラルド 60個' }
+  { tier: 1, type: 'coin', amount: 120, label: '🪙 コイン 120枚' },
+  { tier: 2, type: 'gem',  amount: 10,  label: '💎 エメラルド 10個' },
+  { tier: 3, type: 'coin', amount: 220, label: '🪙 コイン 220枚' },
+  { tier: 4, type: 'gem',  amount: 15,  label: '💎 エメラルド 15個' },
+  { tier: 5, type: 'coin', amount: 350, label: '🪙 コイン 350枚' },
+  { tier: 6, type: 'gem',  amount: 25,  label: '💎 エメラルド 25個' },
+  { tier: 7, type: 'coin', amount: 500, label: '🪙 コイン 500枚' },
+  { tier: 8, type: 'gem',  amount: 40,  label: '💎 エメラルド 40個' }
 ];
 
 function openPassModal() {
@@ -972,12 +1016,12 @@ function claimPassTier(tier) {
 }
 
 const TROPHY_REWARDS = [
-  { req: 1020, type: 'coin', amount: 200,  label: '🪙 コイン 200枚' },
-  { req: 1050, type: 'gem',  amount: 20,   label: '💎 エメラルド 20個' },
-  { req: 1100, type: 'coin', amount: 400,  label: '🪙 コイン 400枚' },
-  { req: 1200, type: 'gem',  amount: 35,   label: '💎 エメラルド 35個' },
-  { req: 1350, type: 'coin', amount: 700,  label: '🪙 コイン 700枚' },
-  { req: 1500, type: 'gem',  amount: 80,   label: '💎 エメラルド 80個' }
+  { req: 1020, type: 'coin', amount: 150,  label: '🪙 コイン 150枚' },
+  { req: 1050, type: 'gem',  amount: 15,   label: '💎 エメラルド 15個' },
+  { req: 1100, type: 'coin', amount: 300,  label: '🪙 コイン 300枚' },
+  { req: 1200, type: 'gem',  amount: 25,   label: '💎 エメラルド 25個' },
+  { req: 1350, type: 'coin', amount: 500,  label: '🪙 コイン 500枚' },
+  { req: 1500, type: 'gem',  amount: 50,   label: '💎 エメラルド 50個' }
 ];
 
 function openTrophyModal() {
@@ -1037,15 +1081,15 @@ function changeMyPassword() {
 }
 
 // ==========================================
-// ルーム＆チャット
+// ルーム＆チャット（1人でも複数でも試合に出撃可能）
 // ==========================================
 function createRoom() {
   roomCode = String(Math.floor(10000 + Math.random() * 90000));
   document.getElementById('roomCodeDisplay').textContent = roomCode;
   const myName = currentUser ? currentUser.id : 'プレイヤー';
-  members = [{ name: myName, brawler: selectedBrawler.name, isBot: false }];
+  members = [{ name: myName, brawlerId: selectedBrawler.id, brawler: selectedBrawler.name, isBot: false }];
   renderMembers();
-  appendChat('システム', `ルーム [${roomCode}] を作成しました！`);
+  appendChat('システム', `ルーム [${roomCode}] を作成しました！1人でも複数人でもそのまま開始できます。`);
 }
 function joinRoomPrompt() {
   const code = prompt('友達の5桁ルームコードを入力してください:');
@@ -1058,9 +1102,9 @@ function joinRoomPrompt() {
 }
 function joinBroadcast() {
   const myName = currentUser ? currentUser.id : 'プレイヤー';
-  members = [{ name: myName, brawler: selectedBrawler.name, isBot: false }];
+  members = [{ name: myName, brawlerId: selectedBrawler.id, brawler: selectedBrawler.name, isBot: false }];
   renderMembers();
-  bc.postMessage({ type:'join', room: roomCode, name: myName, brawler: selectedBrawler.name });
+  bc.postMessage({ type:'join', room: roomCode, name: myName, brawlerId: selectedBrawler.id, brawler: selectedBrawler.name });
 }
 function copyRoomInfo() {
   const url = `${location.origin}${location.pathname}?room=${roomCode}`;
@@ -1069,12 +1113,13 @@ function copyRoomInfo() {
 }
 function renderMembers() {
   const list = document.getElementById('memberList');
+  document.getElementById('roomPlayerCount').textContent = members.length;
   list.innerHTML = '';
   members.forEach(m => {
     list.innerHTML += `<div class="member-item"><span>👤 ${m.name}</span><span style="color:#facc15;">${m.brawler}</span></div>`;
   });
   for (let i = members.length; i < 6; i++) {
-    list.innerHTML += `<div class="member-item" style="opacity:0.55;"><span>🤖 AIボット ${i}</span><span>自動補充</span></div>`;
+    list.innerHTML += `<div class="member-item" style="opacity:0.55;"><span>🤖 AIボット ${i}</span><span>試合時に自動参加</span></div>`;
   }
 }
 function appendChat(sender, text) {
@@ -1132,7 +1177,7 @@ function adminCreateUser() {
   if (id === ADMIN_ID) { alert('管理者IDは作成できません'); return; }
   const db = getUsersDB();
   if (db[id]) { alert('そのIDは既に存在します'); return; }
-  db[id] = { id, pw, studentNo, banned: false, trophies: 1000, coins: 500, gems: 50, tokens: 0, claimedTiers: [], claimedTrophies: [], levels: {} };
+  db[id] = { id, pw, studentNo, banned: false, trophies: 1000, coins: 400, gems: 30, pp: 100, tokens: 0, claimedTiers: [], claimedTrophies: [], levels: {} };
   saveUsersDB(db);
   document.getElementById('admNewId').value = '';
   document.getElementById('admNewPw').value = '';
@@ -1236,7 +1281,49 @@ function updateAdminBalance() {
 }
 
 // ==========================================
-// ゲームエンジン
+// 5種類のマップデータ定義
+// ==========================================
+const MAPS = [
+  {
+    name: 'こうやのとりで',
+    bg: '#d97706', tile: 'rgba(255,255,255,0.04)', border: '#451a03',
+    wallTop: '#d97706', wallMain: '#b45309', wallShadow: '#451a03',
+    bushMain: '#16a34a', bushDark: '#052e16', bushLight: '#22c55e',
+    wallPattern: 'standard', bushCount: 14
+  },
+  {
+    name: 'しんりょくのめいきゅう',
+    bg: '#3f6212', tile: 'rgba(255,255,255,0.05)', border: '#1a2e05',
+    wallTop: '#65a30d', wallMain: '#4d7c0f', wallShadow: '#1a2e05',
+    bushMain: '#15803d', bushDark: '#052e16', bushLight: '#4ade80',
+    wallPattern: 'maze', bushCount: 28
+  },
+  {
+    name: 'こだいのいせき',
+    bg: '#57534e', tile: 'rgba(0,0,0,0.08)', border: '#1c1917',
+    wallTop: '#a8a29e', wallMain: '#78716c', wallShadow: '#292524',
+    bushMain: '#0d9488', bushDark: '#115e59', bushLight: '#2dd4bf',
+    wallPattern: 'ruins', bushCount: 12
+  },
+  {
+    name: 'かざんの火口',
+    bg: '#7f1d1d', tile: 'rgba(251,146,60,0.08)', border: '#450a0a',
+    wallTop: '#ef4444', wallMain: '#991b1b', wallShadow: '#450a0a',
+    bushMain: '#ca8a04', bushDark: '#713f12', bushLight: '#facc15',
+    wallPattern: 'volcano', bushCount: 10
+  },
+  {
+    name: 'こおりのせつげん',
+    bg: '#0284c7', tile: 'rgba(255,255,255,0.12)', border: '#0c4a6e',
+    wallTop: '#bae6fd', wallMain: '#38bdf8', wallShadow: '#0369a1',
+    bushMain: '#2563eb', bushDark: '#1e3a8a', bushLight: '#93c5fd',
+    wallPattern: 'ice', bushCount: 16
+  }
+];
+let currentMap = MAPS[0];
+
+// ==========================================
+// ゲームエンジン（1人でも複数でも出撃対応）
 // ==========================================
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
@@ -1251,15 +1338,18 @@ let gemTimer = 0, countdown = 15, winTeam = null, gasRadius = 900, screenShake =
 
 function startMatch() {
   const mode = document.getElementById('modeSelect').value;
-  bc.postMessage({ type:'start', room: roomCode, mode });
-  launchGame(mode);
+  const mapIdx = parseInt(document.getElementById('mapSelect').value, 10) || 0;
+  bc.postMessage({ type:'start', room: roomCode, mode, mapIdx, members });
+  launchGame(mode, mapIdx);
 }
 
-function launchGame(mode) {
+function launchGame(mode, mapIdx=0) {
   gameMode = mode;
+  currentMap = MAPS[mapIdx] || MAPS[0];
   document.getElementById('lobbyScreen').classList.remove('active');
   document.getElementById('gameScreen').classList.add('active');
   document.getElementById('resultOverlay').classList.remove('active');
+  document.getElementById('hudMapName').textContent = `[${currentMap.name}]`;
   resizeCanvas();
 
   entities = []; bullets = []; gems = []; walls = []; bushes = []; floatTexts = []; particles = []; shockwaves = [];
@@ -1267,28 +1357,64 @@ function launchGame(mode) {
   document.getElementById('countdownBanner').style.display = 'none';
   document.getElementById('hudScore').style.display = mode === 'gem' ? 'flex' : 'none';
 
-  for (let i = 0; i < 18; i++) {
-    const wx = 200 + (i % 6) * 190 + (Math.random()*40 - 20);
-    const wy = 200 + Math.floor(i / 6) * 260 + (Math.random()*40 - 20);
-    if (Math.hypot(wx - mapW/2, wy - mapH/2) > 110) {
+  // マップごとの壁配置パターン生成
+  if (currentMap.wallPattern === 'ruins') {
+    for (let i = 0; i < 16; i++) {
+      const ang = (Math.PI * 2 / 16) * i;
+      const dist = (i % 2 === 0) ? 230 : 390;
+      const wx = mapW/2 + Math.cos(ang)*dist - 34;
+      const wy = mapH/2 + Math.sin(ang)*dist - 34;
       walls.push({ x: wx, y: wy, w: 68, h: 68 });
     }
-  }
-  for (let i = 0; i < 15; i++) {
-    bushes.push({ x: 150 + Math.random()*(mapW-300), y: 150 + Math.random()*(mapH-300), r: 46 });
+  } else if (currentMap.wallPattern === 'ice') {
+    for (let i = 0; i < 10; i++) {
+      const wx = 260 + (i % 5) * 210;
+      const wy = (i < 5) ? 240 : mapH - 308;
+      walls.push({ x: wx, y: wy, w: 68, h: 68 });
+    }
+  } else {
+    const count = currentMap.wallPattern === 'maze' ? 22 : 18;
+    for (let i = 0; i < count; i++) {
+      const wx = 200 + (i % 6) * 190 + (Math.random()*30 - 15);
+      const wy = 200 + Math.floor(i / 6) * 250 + (Math.random()*30 - 15);
+      if (Math.hypot(wx - mapW/2, wy - mapH/2) > 120) {
+        walls.push({ x: wx, y: wy, w: 68, h: 68 });
+      }
+    }
   }
 
+  for (let i = 0; i < currentMap.bushCount; i++) {
+    bushes.push({ x: 140 + Math.random()*(mapW-280), y: 140 + Math.random()*(mapH-280), r: 46 });
+  }
+
+  // 1人でも複数人でもルーム参加者＋AIボット6人を自動編成
   const myName = currentUser ? currentUser.id : 'プレイヤー';
   const myLv = getBrawlerLevel(selectedBrawler.id);
   player = createFighter(myName, selectedBrawler, myLv, 0, false, mapW/2, mapH - 140);
   entities.push(player);
 
-  for (let i = 1; i < 6; i++) {
-    const b = BRAWLERS[i % BRAWLERS.length];
-    const team = mode === 'gem' ? (i < 3 ? 0 : 1) : i;
-    const sx = mode === 'gem' ? (mapW/2 + (i%3 - 1)*180) : (200 + Math.random()*(mapW-400));
+  const otherHumans = members.filter(m => m.name !== myName);
+  let slotIdx = 1;
+
+  // 他の参加プレイヤーを配置
+  otherHumans.forEach(hm => {
+    if (slotIdx >= 6) return;
+    const bObj = BRAWLERS.find(x => x.id === hm.brawlerId) || BRAWLERS[slotIdx % BRAWLERS.length];
+    const team = mode === 'gem' ? (slotIdx < 3 ? 0 : 1) : slotIdx;
+    const sx = mode === 'gem' ? (mapW/2 + (slotIdx%3 - 1)*180) : (200 + Math.random()*(mapW-400));
+    const sy = mode === 'gem' ? (team === 0 ? mapH - 140 : 140) : (200 + Math.random()*(mapH-400));
+    entities.push(createFighter(hm.name, bObj, 1, team, true, sx, sy));
+    slotIdx++;
+  });
+
+  // 残りの枠をAIボットで自動補充（1人プレイ時は5体のボットが入る）
+  while (slotIdx < 6) {
+    const b = BRAWLERS[slotIdx % BRAWLERS.length];
+    const team = mode === 'gem' ? (slotIdx < 3 ? 0 : 1) : slotIdx;
+    const sx = mode === 'gem' ? (mapW/2 + (slotIdx%3 - 1)*180) : (200 + Math.random()*(mapW-400));
     const sy = mode === 'gem' ? (team === 0 ? mapH - 140 : 140) : (200 + Math.random()*(mapH-400));
     entities.push(createFighter(`CPU_${b.name}`, b, 1, team, true, sx, sy));
+    slotIdx++;
   }
 
   updateGadgetUI();
@@ -1601,7 +1727,7 @@ function update() {
         if (b.x > wall.x && b.x < wall.x+wall.w && b.y > wall.y && b.y < wall.y+wall.h) {
           if (b.breakWall) {
             walls.splice(w, 1);
-            spawnParticles(wall.x + wall.w/2, wall.y + wall.h/2, '#b45309', 14, 5);
+            spawnParticles(wall.x + wall.w/2, wall.y + wall.h/2, currentMap.wallMain, 14, 5);
           }
           hitW = true; break;
         }
@@ -1710,10 +1836,10 @@ function endMatch(title) {
 
   if (title.includes('VICTORY')) {
     currentUser.trophies += 8;
-    currentUser.coins += 60;
-    currentUser.gems += 5;
+    currentUser.coins += 50;
+    currentUser.gems += 3;
     currentUser.tokens = (currentUser.tokens || 0) + 50;
-    document.getElementById('rewardText').textContent = '報酬: +8 🏆 / +60 🪙 / +5 💎 / +50 トークン';
+    document.getElementById('rewardText').textContent = '報酬: +8 🏆 / +50 🪙 / +3 💎 / +50 トークン';
     playTone(880, 'square', 0.3);
   } else {
     currentUser.coins += 15;
@@ -1748,15 +1874,16 @@ function draw() {
   ctx.save();
   ctx.translate(-camX, -camY);
 
-  ctx.fillStyle = '#d97706';
+  // マップテーマ背景
+  ctx.fillStyle = currentMap.bg;
   ctx.fillRect(0, 0, mapW, mapH);
-  ctx.fillStyle = 'rgba(255,255,255,0.04)';
+  ctx.fillStyle = currentMap.tile;
   for (let x = 0; x < mapW; x += 160) {
     for (let y = 0; y < mapH; y += 160) {
       if (((x+y)/160) % 2 === 0) ctx.fillRect(x, y, 160, 160);
     }
   }
-  ctx.strokeStyle = '#451a03'; ctx.lineWidth = 14;
+  ctx.strokeStyle = currentMap.border; ctx.lineWidth = 14;
   ctx.strokeRect(0, 0, mapW, mapH);
 
   if (gameMode === 'gem') {
@@ -1766,21 +1893,21 @@ function draw() {
   }
 
   bushes.forEach(b => {
-    ctx.fillStyle = '#052e16';
+    ctx.fillStyle = currentMap.bushDark;
     ctx.beginPath(); ctx.arc(b.x, b.y + 4, b.r, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = '#16a34a';
+    ctx.fillStyle = currentMap.bushMain;
     ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI*2); ctx.fill();
-    ctx.strokeStyle = '#052e16'; ctx.lineWidth = 3; ctx.stroke();
-    ctx.fillStyle = '#22c55e';
+    ctx.strokeStyle = currentMap.bushDark; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = currentMap.bushLight;
     ctx.beginPath(); ctx.arc(b.x - 10, b.y - 10, b.r * 0.45, 0, Math.PI*2); ctx.fill();
   });
 
   walls.forEach(w => {
-    ctx.fillStyle = '#451a03';
+    ctx.fillStyle = currentMap.wallShadow;
     ctx.fillRect(w.x, w.y + 10, w.w, w.h);
-    ctx.fillStyle = '#b45309';
+    ctx.fillStyle = currentMap.wallMain;
     ctx.fillRect(w.x, w.y, w.w, w.h);
-    ctx.fillStyle = '#d97706';
+    ctx.fillStyle = currentMap.wallTop;
     ctx.fillRect(w.x + 5, w.y + 5, w.w - 10, w.h - 16);
     ctx.strokeStyle = '#000'; ctx.lineWidth = 3;
     ctx.strokeRect(w.x, w.y, w.w, w.h);
