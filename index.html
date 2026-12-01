@@ -42,9 +42,7 @@
   .btn-purple { background: linear-gradient(180deg, #c084fc 0%, #9333ea 100%); box-shadow: 0 5px 0 #581c87; }
 
   /* ログイン・登録画面 */
-  #authScreen {
-    align-items: center; justify-content: center; z-index: 200;
-  }
+  #authScreen { align-items: center; justify-content: center; z-index: 200; }
   .auth-box {
     background: rgba(15, 23, 42, 0.95); border: 4px solid #000; border-radius: 24px;
     padding: 24px; width: 92%; max-width: 400px; display: flex; flex-direction: column; gap: 12px;
@@ -57,25 +55,43 @@
   .auth-tabs { display: flex; gap: 8px; }
   .auth-tabs button { flex: 1; padding: 8px; font-size: 14px; }
 
+  /* 管理者専用画面 */
+  #adminScreen {
+    background: radial-gradient(circle at 50% 20%, #31102f 0%, #090d16 100%);
+    padding: 16px; overflow-y: auto; z-index: 180; gap: 14px;
+  }
+  .admin-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px;
+    max-width: 1100px; width: 100%; margin: 0 auto;
+  }
+  .admin-card {
+    background: rgba(15, 23, 42, 0.92); border: 3px solid #facc15; border-radius: 18px;
+    padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 6px 0 #000;
+  }
+  .admin-card input {
+    background: #1e293b; border: 2px solid #475569; color: #fff;
+    padding: 7px 10px; border-radius: 8px; font-family: inherit; font-size: 13px; width: 100%;
+  }
+
   .top-bar {
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     padding: 8px 14px; background: rgba(0,0,0,0.45); border-bottom: 2px solid rgba(255,255,255,0.1);
   }
   .profile-pill {
     display: flex; align-items: center; gap: 10px;
-    background: #1e293b; border: 2px solid #000; border-radius: 12px; padding: 5px 12px; font-size: 14px;
+    background: #1e293b; border: 2px solid #000; border-radius: 12px; padding: 5px 12px; font-size: 13px;
   }
-  .currency-bar { display: flex; gap: 8px; align-items: center; }
+  .currency-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .curr-pill {
     background: #0f172a; border: 2px solid #000; border-radius: 10px; padding: 4px 10px;
-    font-size: 14px; display: flex; align-items: center; gap: 4px;
+    font-size: 13px; display: flex; align-items: center; gap: 4px;
   }
 
   .lobby-main {
-    flex: 1; display: grid; grid-template-columns: 290px 1fr 290px; gap: 12px;
+    flex: 1; display: grid; grid-template-columns: 300px 1fr 285px; gap: 12px;
     padding: 12px; overflow: hidden;
   }
-  @media (max-width: 850px) {
+  @media (max-width: 880px) {
     .lobby-main { grid-template-columns: 1fr; overflow-y: auto; }
   }
 
@@ -120,31 +136,44 @@
   }
   .room-banner {
     background: rgba(0,0,0,0.6); border: 2px solid #facc15; border-radius: 14px;
-    padding: 6px 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+    padding: 6px 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
   }
-  .room-code-text { font-size: 20px; color: #facc15; letter-spacing: 2px; }
+  .room-code-text { font-size: 19px; color: #facc15; letter-spacing: 2px; }
   .hero-preview {
     text-align: center; background: radial-gradient(circle, rgba(56,189,248,0.25) 0%, transparent 70%);
-    padding: 10px; border-radius: 24px; width: 100%;
+    padding: 8px; border-radius: 24px; width: 100%;
   }
   .hero-circle {
-    width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 6px;
+    width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 6px;
     border: 4px solid #000; display: flex; align-items: center; justify-content: center;
-    font-size: 46px; box-shadow: 0 8px 0 rgba(0,0,0,0.5); animation: float 2.2s ease-in-out infinite;
+    font-size: 44px; box-shadow: 0 8px 0 rgba(0,0,0,0.5); animation: float 2.2s ease-in-out infinite;
   }
   @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
 
   .stat-bars { display: flex; justify-content: center; gap: 6px; margin-top: 6px; font-size: 11px; flex-wrap: wrap; }
   .stat-chip { background: #0f172a; border: 2px solid #334155; padding: 3px 8px; border-radius: 8px; }
 
-  .member-list { display: flex; flex-direction: column; gap: 5px; max-height: 115px; overflow-y: auto; }
+  /* ブロスタパスバー */
+  .pass-bar-box {
+    width: 100%; background: #0f172a; border: 2px solid #000; border-radius: 12px;
+    padding: 6px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    cursor: pointer;
+  }
+  .pass-progress-bg {
+    flex: 1; height: 12px; background: #1e293b; border-radius: 6px; border: 1.5px solid #000; overflow: hidden;
+  }
+  .pass-progress-fill {
+    height: 100%; background: linear-gradient(90deg, #facc15, #f97316); width: 40%;
+  }
+
+  .member-list { display: flex; flex-direction: column; gap: 5px; max-height: 105px; overflow-y: auto; }
   .member-item {
     display: flex; justify-content: space-between; align-items: center;
     background: #1e293b; padding: 5px 8px; border-radius: 10px; border: 2px solid #000; font-size: 12px;
   }
   .chat-box {
     flex: 1; background: #090d16; border: 2px solid #334155; border-radius: 10px;
-    padding: 8px; overflow-y: auto; font-size: 12px; display: flex; flex-direction: column; gap: 4px; min-height: 90px;
+    padding: 8px; overflow-y: auto; font-size: 12px; display: flex; flex-direction: column; gap: 4px; min-height: 85px;
   }
   .quick-chats { display: flex; flex-wrap: wrap; gap: 4px; }
   .qchat-btn {
@@ -184,9 +213,7 @@
     background: #1e293b; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
   }
 
-  .touch-controls {
-    position: absolute; inset: 0; pointer-events: none;
-  }
+  .touch-controls { position: absolute; inset: 0; pointer-events: none; }
   .joystick-zone {
     position: absolute; bottom: 24px; left: 24px; width: 140px; height: 140px;
     border-radius: 50%; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.25);
@@ -225,7 +252,7 @@
   .modal-overlay.active { display: flex; }
   .modal-box {
     background: #0f172a; border: 3px solid #38bdf8; border-radius: 20px;
-    padding: 18px; width: 94%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+    padding: 18px; width: 94%; max-width: 540px; max-height: 88vh; overflow-y: auto;
     display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 0 #000;
   }
   .modal-box input, .modal-box textarea, .modal-box select {
@@ -240,7 +267,7 @@
 </head>
 <body>
 
-<!-- アカウント登録・ログイン画面 -->
+<!-- 1. アカウント登録・ログイン画面 -->
 <div id="authScreen" class="screen active">
   <div class="auth-box">
     <h1 style="text-align:center; color:#facc15; text-shadow:0 3px 0 #000; font-size:28px;">BRAWL ARENA</h1>
@@ -251,12 +278,12 @@
 
     <div id="loginForm" style="display:flex; flex-direction:column; gap:10px;">
       <input id="loginId" placeholder="名前 (ID)">
-      <input id="loginPw" type="password" placeholder="パスワード (PS)">
+      <input id="loginPw" type="password" placeholder="パスワード (PS)" onkeydown="if(event.key==='Enter') handleLogin()">
       <button class="brawl-btn btn-yellow" style="padding:12px; font-size:18px;" onclick="handleLogin()">ログインして開始</button>
     </div>
 
     <div id="registerForm" style="display:none; flex-direction:column; gap:10px;">
-      <input id="regId" placeholder="名前 (ID) ※重複不可" maxlength="12">
+      <input id="regId" placeholder="名前 (ID) ※重複不可" maxlength="14">
       <input id="regPw" type="password" placeholder="パスワード (PS)">
       <input id="regStudentNo" placeholder="生徒番号 (例: 2105)">
       <button class="brawl-btn btn-green" style="padding:12px; font-size:18px;" onclick="handleRegister()">アカウント登録する</button>
@@ -266,10 +293,58 @@
   </div>
 </div>
 
-<!-- ロビー画面 -->
+<!-- 2. 管理者専用サイト（hirose_admin ログイン時のみ表示） -->
+<div id="adminScreen" class="screen">
+  <div style="display:flex; justify-content:space-between; align-items:center; max-width:1100px; width:100%; margin:0 auto; flex-wrap:wrap; gap:8px;">
+    <h1 style="color:#facc15; text-shadow:0 3px 0 #000; font-size:24px;">⚙️ 管理者専用コントロールパネル (hirose_admin)</h1>
+    <div style="display:flex; gap:8px;">
+      <button class="brawl-btn btn-green" style="padding:8px 14px; font-size:13px;" onclick="enterLobbyAsAdmin()">🎮 ゲーム画面へ移動</button>
+      <button class="brawl-btn btn-red" style="padding:8px 14px; font-size:13px;" onclick="logoutAccount()">ログアウト</button>
+    </div>
+  </div>
+
+  <div class="admin-grid">
+    <!-- アカウント新規作成 -->
+    <div class="admin-card">
+      <h3 style="color:#4ade80;">➕ アカウント新規作成</h3>
+      <input id="admNewId" placeholder="名前 (ID)">
+      <input id="admNewPw" placeholder="パスワード (PS)">
+      <input id="admNewNo" placeholder="生徒番号">
+      <button class="brawl-btn btn-green" style="padding:9px; font-size:14px;" onclick="adminCreateUser()">アカウントを作成する</button>
+    </div>
+
+    <!-- ゲームバランス即時調整 -->
+    <div class="admin-card">
+      <h3 style="color:#38bdf8;">🛠️ ゲームバランス調整</h3>
+      <label style="font-size:13px;">全体攻撃力倍率: <b id="atkMultLabel">1.0</b>倍
+        <input type="range" id="atkMultSlider" min="0.5" max="3.0" step="0.1" value="1.0" oninput="updateAdminBalance()">
+      </label>
+      <label style="font-size:13px;">リロード速度倍率: <b id="relMultLabel">1.0</b>倍
+        <input type="range" id="relMultSlider" min="0.5" max="3.0" step="0.1" value="1.0" oninput="updateAdminBalance()">
+      </label>
+    </div>
+
+    <!-- 登録アカウント一覧（BAN・削除・通貨付与） -->
+    <div class="admin-card" style="grid-column: 1 / -1;">
+      <h3 style="color:#facc15;">👥 登録アカウント管理（BAN / 削除 / コイン・エメラルド付与）</h3>
+      <div id="adminUserList" style="display:flex; flex-direction:column; gap:6px; max-height:240px; overflow-y:auto;"></div>
+    </div>
+
+    <!-- 要望・バグ報告一覧 -->
+    <div class="admin-card" style="grid-column: 1 / -1;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="color:#c084fc;">📥 届いた要望・バグ一覧 (<span id="fbTotalCount">0</span>件)</h3>
+        <button class="brawl-btn btn-red" style="padding:4px 10px; font-size:12px;" onclick="clearAllFeedback()">全削除</button>
+      </div>
+      <div id="adminFeedbackList" style="display:flex; flex-direction:column; gap:6px; max-height:220px; overflow-y:auto;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. ロビー画面（通常プレイヤー用：管理者ボタンなし） -->
 <div id="lobbyScreen" class="screen">
   <div class="top-bar">
-    <div class="profile-pill">
+    <div class="profile-pill" style="cursor:pointer;" onclick="openTrophyModal()">
       <span style="font-size:20px;">👑</span>
       <div>
         <div id="dispName" style="color:#fff;">プレイヤー</div>
@@ -282,19 +357,20 @@
       <div class="curr-pill" style="color:#facc15;">🪙 <span id="coinCount">500</span></div>
       <div class="curr-pill" style="color:#4ade80;">💎 <span id="gemCount">50</span></div>
       <button class="brawl-btn btn-yellow" style="padding:6px 10px; font-size:12px;" onclick="openShop()">🛒 ショップ</button>
+      <button class="brawl-btn btn-purple" style="padding:6px 10px; font-size:12px;" onclick="openPassModal()">🎫 ブロスタパス</button>
+      <button class="brawl-btn btn-green" style="padding:6px 10px; font-size:12px;" onclick="openTrophyModal()">🏆 トロフィー報酬</button>
     </div>
 
     <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <button class="brawl-btn btn-blue" style="padding:6px 10px; font-size:12px;" onclick="openSettings()">⚙️ 設定</button>
       <button class="brawl-btn btn-purple" style="padding:6px 10px; font-size:12px;" onclick="openFeedback()">💬 要望・バグ</button>
-      <button class="brawl-btn btn-red" style="padding:6px 10px; font-size:12px;" onclick="openAdmin()">⚙️ 管理者</button>
-      <button class="brawl-btn btn-blue" style="padding:6px 10px; font-size:12px;" onclick="toggleSound()" id="soundBtn">🔊</button>
       <button class="brawl-btn btn-red" style="padding:6px 10px; font-size:11px;" onclick="logoutAccount()">ログアウト</button>
     </div>
   </div>
 
   <div class="lobby-main">
     <div class="panel">
-      <div class="panel-title">🔥 ブロウラー (10体)</div>
+      <div class="panel-title">🔥 ブロウラー (18体)</div>
       <div class="brawler-grid" id="brawlerGrid"></div>
     </div>
 
@@ -309,7 +385,7 @@
       <div class="hero-preview">
         <div class="hero-circle" id="heroIcon">🚀</div>
         <h2 id="heroName" style="font-size:24px; color:#facc15; text-shadow:0 2px 0 #000;">キム <span id="heroLvText" style="font-size:14px; color:#38bdf8;">Lv.1</span></h2>
-        <p id="heroRole" style="font-size:12px; color:#94a3b8;">ランチャー / 超高火力ミサイル</p>
+        <p id="heroRole" style="font-size:12px; color:#94a3b8;">ランチャー / ミサイル</p>
         <div class="stat-bars">
           <div class="stat-chip">❤️ HP: <span id="statHp">3600</span></div>
           <div class="stat-chip">⚔️ 攻撃: <span id="statAtk">2100</span></div>
@@ -320,6 +396,13 @@
           <button class="brawl-btn btn-green" style="padding:6px 14px; font-size:12px;" onclick="upgradeBrawler()" id="upgradeBtn">⬆️ パワーアップ (🪙 100)</button>
         </div>
         <p id="heroDesc" style="font-size:11px; color:#cbd5e1; margin-top:6px;"></p>
+      </div>
+
+      <!-- ブロスタパス進行バー -->
+      <div class="pass-bar-box" onclick="openPassModal()">
+        <span style="font-size:12px; color:#facc15; white-space:nowrap;">🎫 ティア <b id="passTierDisp">1</b></span>
+        <div class="pass-progress-bg"><div class="pass-progress-fill" id="passBarFill"></div></div>
+        <span style="font-size:11px; color:#38bdf8; white-space:nowrap;"><b id="passTokenDisp">0</b>/100</span>
       </div>
 
       <div style="width:100%; display:flex; gap:10px; align-items:center;">
@@ -349,24 +432,78 @@
   </div>
 </div>
 
-<!-- ショップ＆スタードロップモーダル -->
+<!-- 一般プレイヤー向け設定モーダル -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal-box" style="border-color:#38bdf8;">
+    <h2 style="color:#38bdf8; text-shadow:0 2px 0 #000;">⚙️ ゲーム設定</h2>
+    <div class="item-card">
+      <span>🔊 サウンド・効果音</span>
+      <button class="brawl-btn btn-blue" style="padding:6px 14px; font-size:12px;" onclick="toggleSound()" id="setSoundBtn">ON</button>
+    </div>
+    <div class="item-card">
+      <span>🎯 照準ガイドライン表示</span>
+      <button class="brawl-btn btn-green" style="padding:6px 14px; font-size:12px;" onclick="toggleAimGuide()" id="setGuideBtn">ON</button>
+    </div>
+    <div class="item-card">
+      <span style="font-size:13px;">🕹️ タッチスティック大きさ: <b id="joySizeLabel">100</b>%</span>
+      <input type="range" id="joySizeSlider" min="80" max="130" step="10" value="100" oninput="updateJoySize()">
+    </div>
+    <div class="item-card" id="pwChangeCard" style="flex-direction:column; align-items:stretch;">
+      <span style="font-size:13px; color:#facc15;">🔑 パスワード変更</span>
+      <div style="display:flex; gap:6px; margin-top:4px;">
+        <input id="newUserPw" type="password" placeholder="新しいパスワード">
+        <button class="brawl-btn btn-yellow" style="padding:6px 12px; font-size:12px; white-space:nowrap;" onclick="changeMyPassword()">変更</button>
+      </div>
+    </div>
+    <button class="brawl-btn btn-red" style="padding:8px; font-size:14px;" onclick="closeModals()">閉じる</button>
+  </div>
+</div>
+
+<!-- ショップ＆デイリーギフトモーダル -->
 <div class="modal-overlay" id="shopModal">
   <div class="modal-box" style="border-color:#facc15;">
     <h2 style="color:#facc15; text-shadow:0 2px 0 #000;">🛒 ブロスタショップ</h2>
+    <div class="item-card" style="border-color:#4ade80;">
+      <div>
+        <div style="font-size:15px; color:#4ade80;">🎁 デイリー無料ギフト</div>
+        <div style="font-size:11px; color:#cbd5e1;">1日1回無料でコイン100枚＆エメラルド10個！</div>
+      </div>
+      <button class="brawl-btn btn-green" style="padding:8px 14px; font-size:13px;" onclick="claimDailyGift()" id="dailyGiftBtn">受け取る！</button>
+    </div>
     <div class="item-card">
       <div>
-        <div style="font-size:15px; color:#facc15;">⭐ スタードロップ (ガチャ)</div>
+        <div style="font-size:15px; color:#facc15;">⭐ スタードロップ</div>
         <div style="font-size:11px; color:#cbd5e1;">コインやエメラルドがランダムで当たる！</div>
       </div>
       <button class="brawl-btn btn-yellow" style="padding:8px 14px; font-size:13px;" onclick="buyStarDrop()">開ける (🪙 150)</button>
     </div>
     <div class="item-card">
       <div>
-        <div style="font-size:15px; color:#38bdf8;">💰 コイン大盛りパック</div>
-        <div style="font-size:11px; color:#cbd5e1;">エメラルドを使ってコイン500枚をゲット！</div>
+        <div style="font-size:15px; color:#c084fc;">📦 メガボックス</div>
+        <div style="font-size:11px; color:#cbd5e1;">エメラルドで大量のコインを一気に獲得！</div>
       </div>
-      <button class="brawl-btn btn-green" style="padding:8px 14px; font-size:13px;" onclick="buyCoinsWithGems()">交換 (💎 20)</button>
+      <button class="brawl-btn btn-purple" style="padding:8px 14px; font-size:13px;" onclick="buyMegaBox()">購入 (💎 30)</button>
     </div>
+    <button class="brawl-btn btn-red" style="padding:8px; font-size:14px;" onclick="closeModals()">閉じる</button>
+  </div>
+</div>
+
+<!-- ブロスタパスモーダル -->
+<div class="modal-overlay" id="passModal">
+  <div class="modal-box" style="border-color:#c084fc;">
+    <h2 style="color:#c084fc; text-shadow:0 2px 0 #000;">🎫 ブロスタパス報酬トラック</h2>
+    <p style="font-size:12px; color:#cbd5e1;">バトルをプレイしてトークンを貯めると報酬が解放されます！</p>
+    <div id="passTrackList" style="display:flex; flex-direction:column; gap:8px; max-height:300px; overflow-y:auto;"></div>
+    <button class="brawl-btn btn-red" style="padding:8px; font-size:14px;" onclick="closeModals()">閉じる</button>
+  </div>
+</div>
+
+<!-- トロフィーロードモーダル -->
+<div class="modal-overlay" id="trophyModal">
+  <div class="modal-box" style="border-color:#4ade80;">
+    <h2 style="color:#4ade80; text-shadow:0 2px 0 #000;">🏆 トロフィーロード報酬</h2>
+    <p style="font-size:12px; color:#cbd5e1;">バトルに勝利してトロフィーを増やすと豪華報酬をゲット！</p>
+    <div id="trophyTrackList" style="display:flex; flex-direction:column; gap:8px; max-height:300px; overflow-y:auto;"></div>
     <button class="brawl-btn btn-red" style="padding:8px; font-size:14px;" onclick="closeModals()">閉じる</button>
   </div>
 </div>
@@ -384,65 +521,6 @@
     <div style="display:flex; gap:10px; justify-content:flex-end;">
       <button class="brawl-btn btn-green" style="padding:9px 18px; font-size:14px;" onclick="submitFeedback()">送信する</button>
       <button class="brawl-btn btn-red" style="padding:9px 16px; font-size:14px;" onclick="closeModals()">閉じる</button>
-    </div>
-  </div>
-</div>
-
-<!-- 管理者専用サイトモーダル -->
-<div class="modal-overlay" id="adminModal">
-  <div class="modal-box" style="border-color:#facc15;">
-    <h2 style="color:#facc15; text-shadow:0 2px 0 #000;">⚙️ 管理者専用サイト</h2>
-    
-    <div id="adminLoginView" style="display:flex; flex-direction:column; gap:10px;">
-      <p style="font-size:13px; color:#cbd5e1;">管理者パスワードを入力してください。（初期: <b>admin123</b>）</p>
-      <input type="password" id="adminPass" placeholder="パスワードを入力" onkeydown="if(event.key==='Enter') loginAdmin()">
-      <div style="display:flex; gap:10px;">
-        <button class="brawl-btn btn-yellow" style="padding:8px 18px; font-size:14px;" onclick="loginAdmin()">認証して入る</button>
-        <button class="brawl-btn btn-red" style="padding:8px 16px; font-size:14px;" onclick="closeModals()">キャンセル</button>
-      </div>
-    </div>
-
-    <div id="adminDashboardView" style="display:none; flex-direction:column; gap:14px;">
-      <!-- 1. アカウント新規作成 -->
-      <div style="background:#1e293b; padding:10px; border-radius:12px; border:2px solid #000;">
-        <div style="font-size:14px; color:#4ade80; margin-bottom:6px;">➕ アカウント新規作成</div>
-        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
-          <input id="admNewId" placeholder="名前(ID)">
-          <input id="admNewPw" placeholder="パスワード">
-          <input id="admNewNo" placeholder="生徒番号">
-        </div>
-        <button class="brawl-btn btn-green" style="margin-top:8px; padding:6px 14px; font-size:12px; width:100%;" onclick="adminCreateUser()">アカウントを作成する</button>
-      </div>
-
-      <!-- 2. 登録アカウント管理（削除・BAN・通貨付与） -->
-      <div style="background:#1e293b; padding:10px; border-radius:12px; border:2px solid #000;">
-        <div style="font-size:14px; color:#facc15; margin-bottom:6px;">👥 登録アカウント管理（BAN / 削除 / 付与）</div>
-        <div id="adminUserList" style="display:flex; flex-direction:column; gap:6px; max-height:180px; overflow-y:auto;"></div>
-      </div>
-
-      <!-- 3. バランス調整 -->
-      <div style="background:#1e293b; padding:10px; border-radius:12px; border:2px solid #000;">
-        <div style="font-size:13px; color:#38bdf8; margin-bottom:4px;">🛠️ ゲームバランス調整</div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:11px;">
-          <label>全体攻撃力: <b id="atkMultLabel">1.0</b>倍
-            <input type="range" id="atkMultSlider" min="0.5" max="3.0" step="0.1" value="1.0" oninput="updateAdminBalance()">
-          </label>
-          <label>リロード速度: <b id="relMultLabel">1.0</b>倍
-            <input type="range" id="relMultSlider" min="0.5" max="3.0" step="0.1" value="1.0" oninput="updateAdminBalance()">
-          </label>
-        </div>
-      </div>
-
-      <!-- 4. 要望・バグ一覧 -->
-      <div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span style="font-size:13px; color:#c084fc;">📥 届いた要望・バグ (<span id="fbTotalCount">0</span>件)</span>
-          <button class="brawl-btn btn-red" style="padding:3px 8px; font-size:11px;" onclick="clearAllFeedback()">全削除</button>
-        </div>
-        <div id="adminFeedbackList" style="display:flex; flex-direction:column; gap:6px; max-height:150px; overflow-y:auto;"></div>
-      </div>
-
-      <button class="brawl-btn btn-blue" style="padding:8px 16px; font-size:14px;" onclick="closeModals()">管理画面を閉じる</button>
     </div>
   </div>
 </div>
@@ -481,14 +559,19 @@
   <div class="result-overlay" id="resultOverlay">
     <h1 id="resultTitle" style="font-size:48px; color:#facc15; text-shadow:0 4px 0 #000;">VICTORY!</h1>
     <p id="starPlayerText" style="font-size:20px; color:#38bdf8;">⭐ STAR PLAYER: プレイヤー</p>
-    <p id="rewardText" style="font-size:16px; color:#4ade80;">報酬: +50 🪙 / +5 💎</p>
+    <p id="rewardText" style="font-size:16px; color:#4ade80;">報酬: +60 🪙 / +5 💎 / +50 トークン</p>
     <button class="brawl-btn btn-yellow" style="padding:14px 32px; font-size:20px;" onclick="exitMatch()">ロビーに戻る</button>
   </div>
 </div>
 
 <script>
+// ==========================================
+// 設定・サウンド状態
+// ==========================================
 let soundOn = true;
+let showAimGuide = true;
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
 function playTone(freq, type='sine', dur=0.1, vol=0.12) {
   if (!soundOn) return;
   if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -500,14 +583,29 @@ function playTone(freq, type='sine', dur=0.1, vol=0.12) {
   osc.connect(gain); gain.connect(audioCtx.destination);
   osc.start(); osc.stop(audioCtx.currentTime + dur);
 }
+
 function toggleSound() {
   soundOn = !soundOn;
-  document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+  const btn = document.getElementById('setSoundBtn');
+  if (btn) btn.textContent = soundOn ? 'ON' : 'OFF';
+}
+function toggleAimGuide() {
+  showAimGuide = !showAimGuide;
+  const btn = document.getElementById('setGuideBtn');
+  if (btn) btn.textContent = showAimGuide ? 'ON' : 'OFF';
+}
+function updateJoySize() {
+  const val = document.getElementById('joySizeSlider').value;
+  document.getElementById('joySizeLabel').textContent = val;
+  const scale = val / 100;
+  document.getElementById('joyZone').style.transform = `scale(${scale})`;
 }
 
 // ==========================================
-// アカウント管理システム (localStorage)
+// アカウント管理システム & 管理者専用認証
 // ==========================================
+const ADMIN_ID = 'hirose_admin';
+const ADMIN_PASS = 'monnsuta-hasaikou1117';
 let currentUser = null;
 
 function getUsersDB() {
@@ -527,6 +625,7 @@ function handleRegister() {
   const pw = document.getElementById('regPw').value.trim();
   const studentNo = document.getElementById('regStudentNo').value.trim();
   if (!id || !pw || !studentNo) { alert('名前(ID)・パスワード・生徒番号をすべて入力してください！'); return; }
+  if (id === ADMIN_ID) { alert('そのIDは使用できません。'); return; }
 
   const db = getUsersDB();
   if (db[id]) { alert('その名前(ID)はすでに使われています。別のIDにしてください。'); return; }
@@ -534,6 +633,7 @@ function handleRegister() {
   db[id] = {
     id, pw, studentNo, banned: false,
     trophies: 1000, coins: 500, gems: 50,
+    tokens: 0, claimedTiers: [], claimedTrophies: [], lastDaily: '',
     levels: {}
   };
   saveUsersDB(db);
@@ -545,12 +645,35 @@ function handleRegister() {
 function handleLogin() {
   const id = document.getElementById('loginId').value.trim();
   const pw = document.getElementById('loginPw').value.trim();
+
+  // ★ 管理者専用認証チェック
+  if (id === ADMIN_ID && pw === ADMIN_PASS) {
+    currentUser = {
+      id: ADMIN_ID, pw: ADMIN_PASS, studentNo: 'ADMIN', banned: false,
+      trophies: 9999, coins: 99999, gems: 9999, tokens: 0, claimedTiers: [], claimedTrophies: [], levels: {}, isAdmin: true
+    };
+    document.getElementById('authScreen').classList.remove('active');
+    document.getElementById('adminScreen').classList.add('active');
+    renderAdminUsers();
+    renderAdminFeedback();
+    playTone(880, 'triangle', 0.15);
+    return;
+  }
+
   const db = getUsersDB();
   const u = db[id];
   if (!u || u.pw !== pw) { alert('名前(ID)またはパスワードが違います。'); return; }
   if (u.banned) { alert('⛔ このアカウントは管理者によってBAN（利用停止）されています。'); return; }
 
+  if (u.tokens === undefined) u.tokens = 0;
+  if (!u.claimedTiers) u.claimedTiers = [];
+  if (!u.claimedTrophies) u.claimedTrophies = [];
   currentUser = u;
+  enterLobbyAfterAuth();
+}
+
+function enterLobbyAsAdmin() {
+  document.getElementById('adminScreen').classList.remove('active');
   enterLobbyAfterAuth();
 }
 
@@ -558,7 +681,7 @@ function loginAsGuest() {
   currentUser = {
     id: 'ゲスト_' + Math.floor(100 + Math.random()*900),
     pw: '', studentNo: 'ゲスト', banned: false,
-    trophies: 1250, coins: 500, gems: 50, levels: {}, isGuest: true
+    trophies: 1000, coins: 500, gems: 50, tokens: 0, claimedTiers: [], claimedTrophies: [], levels: {}, isGuest: true
   };
   enterLobbyAfterAuth();
 }
@@ -566,11 +689,14 @@ function loginAsGuest() {
 function logoutAccount() {
   currentUser = null;
   document.getElementById('lobbyScreen').classList.remove('active');
+  document.getElementById('adminScreen').classList.remove('active');
   document.getElementById('authScreen').classList.add('active');
+  document.getElementById('loginId').value = '';
+  document.getElementById('loginPw').value = '';
 }
 
 function syncUserSave() {
-  if (!currentUser || currentUser.isGuest) return;
+  if (!currentUser || currentUser.isGuest || currentUser.isAdmin) return;
   const db = getUsersDB();
   if (db[currentUser.id]) {
     db[currentUser.id] = currentUser;
@@ -592,25 +718,39 @@ function updateCurrencyUI() {
   document.getElementById('trophyCount').textContent = currentUser.trophies;
   document.getElementById('coinCount').textContent = currentUser.coins;
   document.getElementById('gemCount').textContent = currentUser.gems;
+
+  const tier = Math.floor((currentUser.tokens || 0) / 100) + 1;
+  const rem = (currentUser.tokens || 0) % 100;
+  document.getElementById('passTierDisp').textContent = tier;
+  document.getElementById('passTokenDisp').textContent = rem;
+  document.getElementById('passBarFill').style.width = `${rem}%`;
 }
 
 // ==========================================
-// ブロウラーデータ（全10体）
+// ブロウラーデータ（漢字完全廃止・全18体！）
 // ==========================================
 let adminAtkMult = 1.0;
 let adminRelMult = 1.0;
 
 const BRAWLERS = [
-  { id:'kim',    isNew:true,  name:'キム',       icon:'🚀', color:'#ec4899', role:'ランチャー / 超高火力ミサイル', hp:3600, speed:3.3, atk:2100, pellets:1, spread:0,    range:430, reload:2.5, superName:'クアッドミサイル', gadgetName:'緊急ジェット回避', desc:'2発で敵をキルできるリアル推進ミサイル！クールダウンは長め。必殺技で4方にミサイルを一斉発射！' },
-  { id:'blaze',  isNew:false, name:'ブレイズ',   icon:'🤠', color:'#a855f7', role:'ファイター / 散弾ショット',   hp:4200, speed:3.3, atk:360,  pellets:5, spread:0.38, range:260, reload:1.3, superName:'スーパーシェル',   gadgetName:'高速ダッシュ',     desc:'5発の散弾ショット。必殺技で壁を破壊し敵を吹き飛ばす！' },
-  { id:'gunner', isNew:false, name:'ガンナー',   icon:'🔫', color:'#ef4444', role:'ダメージディーラー',          hp:3400, speed:3.4, atk:340,  pellets:6, spread:0.04, range:410, reload:1.2, superName:'バレットストーム', gadgetName:'即時2弾リロード',   desc:'長射程6連射ピストル。一直線に高火力を叩き込む！' },
-  { id:'titan',  isNew:false, name:'タイタン',   icon:'🤼', color:'#f59e0b', role:'タンク',                      hp:6600, speed:3.6, atk:420,  pellets:4, spread:0.25, range:145, reload:0.9, superName:'フライングエルボー', gadgetName:'無敵バリア',     desc:'圧倒的HPの近接ファイター。必殺技で大ジャンプ＆衝撃波！' },
-  { id:'melody', isNew:false, name:'メロディ',   icon:'🎸', color:'#10b981', role:'サポート（回復）',            hp:4400, speed:3.3, atk:780,  pellets:1, spread:0,    range:300, reload:1.4, superName:'アンコールヒール', gadgetName:'周囲回復メロディ', desc:'広範囲音波攻撃。必殺技で自分と味方のHPを2500大回復！' },
-  { id:'bomber', isNew:false, name:'ボマー',     icon:'🧨', color:'#f97316', role:'グレネーディア',              hp:3200, speed:3.2, atk:820,  pellets:2, spread:0.15, range:340, reload:1.5, superName:'ビッグバレル',     gadgetName:'スピードブースター', desc:'壁を越えるダイナマイト投げ。特大爆弾樽で一網打尽！' },
-  { id:'luna',   isNew:false, name:'ルナ',       icon:'☂️', color:'#38bdf8', role:'マークスマン',                hp:3000, speed:3.3, atk:1650, pellets:1, spread:0,    range:480, reload:1.8, superName:'エアリアルジャンプ', gadgetName:'追尾スロー弾',   desc:'遠距離ほど超ダメージ！ピンチは必殺技で爆弾を残し緊急離脱。' },
-  { id:'kenoh',  isNew:true,  name:'エル・拳王', icon:'🥊', color:'#e11d48', role:'インファイター',              hp:5800, speed:3.7, atk:520,  pellets:3, spread:0.20, range:155, reload:0.85, superName:'メテオナックル',  gadgetName:'スーパーアーマー', desc:'超高速リロードの連続パンチ！必殺技で壁を砕く特大拳を放つ。' },
-  { id:'crow',   isNew:true,  name:'クロウ',     icon:'🐦‍⬛', color:'#1e293b', role:'アサシン / 毒ダガー',         hp:2900, speed:3.9, atk:380,  pellets:3, spread:0.18, range:370, reload:1.1, superName:'スカイダイブ',     gadgetName:'防御シールド',     desc:'超高速移動と扇状の3本ダガー！必殺技で飛び上がり着地時に周囲へナイフ乱射。' },
-  { id:'laser',  isNew:true,  name:'レイザー',   icon:'⚡', color:'#eab308', role:'スナイパー / 高速ビーム',     hp:3300, speed:3.4, atk:1350, pellets:1, spread:0,    range:460, reload:1.6, superName:'ギガレーザー',     gadgetName:'エネルギーチャージ', desc:'弾速の非常に速い電撃ビーム！必殺技で壁も敵も貫通する極太レーザーを発射。' }
+  { id:'kim',     isNew:true,  name:'キム',         icon:'🚀', color:'#ec4899', role:'ランチャー / ミサイル',   hp:3600, speed:3.3, atk:2100, pellets:1, spread:0,    range:430, reload:2.5, superName:'クアッドミサイル',     gadgetName:'ジェットかいひ',     desc:'2はつでキルできるちょうかりょくミサイル！クールダウンはながめ。ひっさつわざで4ほうにミサイルいっせいはっしゃ！' },
+  { id:'blaze',   isNew:false, name:'ブレイズ',     icon:'🤠', color:'#a855f7', role:'ファイター / さんだん',   hp:4200, speed:3.3, atk:360,  pellets:5, spread:0.38, range:260, reload:1.3, superName:'スーパーシェル',       gadgetName:'こうそくダッシュ',   desc:'5はつのさんだんショット。ひっさつわざでカベをこわしてふきとばす！' },
+  { id:'gunner',  isNew:false, name:'ガンナー',     icon:'🔫', color:'#ef4444', role:'ダメージディーラー',      hp:3400, speed:3.4, atk:340,  pellets:6, spread:0.04, range:410, reload:1.2, superName:'バレットストーム',     gadgetName:'そくじリロード',     desc:'ながいしゃていの6れんしゃピストル。まっすぐこうかりょくをたたきこむ！' },
+  { id:'titan',   isNew:false, name:'タイタン',     icon:'🤼', color:'#f59e0b', role:'タンク',                  hp:6600, speed:3.6, atk:420,  pellets:4, spread:0.25, range:145, reload:0.9, superName:'フライングエルボー',   gadgetName:'むてきバリア',       desc:'あっとうてきHPのきんせつファイター。ひっさつわざで大ジャンプ＆しょうげきは！' },
+  { id:'melody',  isNew:false, name:'メロディ',     icon:'🎸', color:'#10b981', role:'サポート / かいふく',     hp:4400, speed:3.3, atk:780,  pellets:1, spread:0,    range:300, reload:1.4, superName:'アンコールヒール',     gadgetName:'しゅういかいふく',   desc:'ひろいはんいのおんぱこうげき。ひっさつわざでじぶんとみかたのHPを2500かいふく！' },
+  { id:'bomber',  isNew:false, name:'ボマー',       icon:'🧨', color:'#f97316', role:'グレネーディア',          hp:3200, speed:3.2, atk:820,  pellets:2, spread:0.15, range:340, reload:1.5, superName:'ビッグバレル',         gadgetName:'スピードアップ',     desc:'カベをこえるダイナマイトなげ。とくだいバクダンタルでいちもうだじん！' },
+  { id:'luna',    isNew:false, name:'ルナ',         icon:'☂️', color:'#38bdf8', role:'マークスマン',            hp:3000, speed:3.3, atk:1650, pellets:1, spread:0,    range:480, reload:1.8, superName:'エアリアルジャンプ',   gadgetName:'スローだん',         desc:'とおくのテキほどちょうダメージ！ピンチはひっさつわざでジャンプしてりだつ。' },
+  { id:'primo',   isNew:false, name:'エル・プリモ', icon:'🥊', color:'#e11d48', role:'インファイター',          hp:6000, speed:3.7, atk:480,  pellets:4, spread:0.18, range:150, reload:0.85,superName:'メテオナックル',       gadgetName:'スーパーアーマー',   desc:'ちょうこうそくリロードのれんぞくパンチ！ひっさつわざでカベをくだく。' },
+  { id:'crow',    isNew:false, name:'クロウ',       icon:'🐦‍⬛', color:'#334155', role:'アサシン / ダガー',       hp:2900, speed:3.9, atk:390,  pellets:3, spread:0.18, range:370, reload:1.1, superName:'スカイダイブ',         gadgetName:'ぼうぎょシールド',   desc:'ちょうこうそくいどうと3ぼんダガー！ひっさつわざでとびあがりしゅういへナイフらんしゃ。' },
+  { id:'laser',   isNew:false, name:'レイザー',     icon:'⚡', color:'#eab308', role:'スナイパー / ビーム',     hp:3300, speed:3.4, atk:1380, pellets:1, spread:0,    range:460, reload:1.6, superName:'ギガレーザー',         gadgetName:'エネルギーチャージ', desc:'だんそくのはやいでんげきビーム！ひっさつわざでカベもテキもかんつうする！' },
+  { id:'spike',   isNew:false, name:'スパイク',     icon:'🌵', color:'#22c55e', role:'コントローラー',          hp:3100, speed:3.3, atk:680,  pellets:3, spread:0.32, range:350, reload:1.5, superName:'トゲトゲフィールド',   gadgetName:'トゲぜんほうい',     desc:'はりつめたトゲボールをはっしゃ！ひっさつわざでひろいはんいにダメージ！' },
+  { id:'leon',    isNew:false, name:'レオン',       icon:'🦎', color:'#06b6d4', role:'ステルスアサシン',        hp:3400, speed:3.8, atk:440,  pellets:4, spread:0.12, range:360, reload:1.3, superName:'スモークボム',         gadgetName:'こうそくいどう',     desc:'4れんしゃスピナーブレード！ひっさつわざでとうめいになってテキのうしろへまわりこむ。' },
+  { id:'mortis',  isNew:false, name:'モーティス',   icon:'🦇', color:'#9333ea', role:'ダッシュアサシン',        hp:4500, speed:3.9, atk:1150, pellets:1, spread:0,    range:180, reload:1.7, superName:'コウモリストーム',     gadgetName:'リロードブースト',   desc:'こうげきするたびにまえへダッシュ！ひっさつわざでコウモリをはなちこうげきする。' },
+  { id:'poco',    isNew:false, name:'ポコ',         icon:'💀', color:'#f43f5e', role:'ワイドサポート',          hp:4600, speed:3.3, atk:650,  pellets:5, spread:0.22, range:290, reload:1.3, superName:'アンコールメロディ',   gadgetName:'じぞくかいふく',     desc:'おうぎがたのひろいおんがくこうげき！ひっさつわざでみかたぜんいんを3000だいかいふく！' },
+  { id:'colt',    isNew:true,  name:'コルト',       icon:'🎩', color:'#2563eb', role:'シャープシューター',      hp:3200, speed:3.5, atk:360,  pellets:7, spread:0.03, range:430, reload:1.2, superName:'シルバーバレット',     gadgetName:'スピードローダー',   desc:'ちょうこうそくの7れんしゃリボルバー！ひっさつわざでカベをうちぬくちょうだん！' },
+  { id:'dyna',    isNew:true,  name:'ダイナ',       icon:'💣', color:'#d97706', role:'アーティラリー',          hp:3100, speed:3.3, atk:920,  pellets:2, spread:0.12, range:360, reload:1.4, superName:'メガダイナマイト',     gadgetName:'スピナーボム',       desc:'カベを飛びこえるばくだんなげ！ひっさつわざでちょうきょだいバクダンをとうか！' },
+  { id:'jessie',  isNew:true,  name:'ジェシー',     icon:'🔧', color:'#db2777', role:'エンジニア',              hp:3700, speed:3.3, atk:1050, pellets:1, spread:0,    range:380, reload:1.5, superName:'ショックブラスト',     gadgetName:'スパークプラグ',     desc:'エネルギーだまをはっしゃ！ひっさつわざでしゅういぜんほういにショックウェーブ！' },
+  { id:'nita',    isNew:true,  name:'ニタ',         icon:'🐻', color:'#b45309', role:'ビーストファイター',      hp:4800, speed:3.4, atk:980,  pellets:1, spread:0,    range:260, reload:1.1, superName:'ベアショック',         gadgetName:'クマさんのまもり',   desc:'ちめんをゆらすしょうげきはこうげき！リロードがはやくれんしゃがきく。' }
 ];
 
 let selectedBrawler = BRAWLERS[0];
@@ -719,11 +859,34 @@ function upgradeBrawler() {
 }
 
 // ==========================================
-// ショップ＆スタードロップ
+// ショップ・デイリーギフト・ブロスタパス・トロフィーロード
 // ==========================================
 function openShop() {
+  const today = new Date().toDateString();
+  const btn = document.getElementById('dailyGiftBtn');
+  if (currentUser.lastDaily === today) {
+    btn.textContent = '受取済み';
+    btn.style.opacity = '0.5';
+  } else {
+    btn.textContent = '受け取る！';
+    btn.style.opacity = '1';
+  }
   document.getElementById('shopModal').classList.add('active');
 }
+
+function claimDailyGift() {
+  const today = new Date().toDateString();
+  if (currentUser.lastDaily === today) { alert('本日の無料ギフトはすでに受け取り済みです！'); return; }
+  currentUser.lastDaily = today;
+  currentUser.coins += 100;
+  currentUser.gems += 10;
+  syncUserSave();
+  updateCurrencyUI();
+  openShop();
+  playTone(880, 'sine', 0.2);
+  alert('🎁 デイリーギフト獲得！コイン 100枚 ＆ エメラルド 10個 をゲットしました！');
+}
+
 function buyStarDrop() {
   if (currentUser.coins < 150) { alert('コインが足りません！（150 🪙 必要）'); return; }
   currentUser.coins -= 150;
@@ -745,14 +908,132 @@ function buyStarDrop() {
   playTone(880, 'triangle', 0.25);
   alert(msg);
 }
-function buyCoinsWithGems() {
-  if (currentUser.gems < 20) { alert('エメラルドが足りません！（20 💎 必要）'); return; }
-  currentUser.gems -= 20;
-  currentUser.coins += 500;
+
+function buyMegaBox() {
+  if (currentUser.gems < 30) { alert('エメラルドが足りません！（30 💎 必要）'); return; }
+  currentUser.gems -= 30;
+  currentUser.coins += 800;
   syncUserSave();
   updateCurrencyUI();
   playTone(660, 'sine', 0.15);
-  alert('コイン 500枚 と交換しました！');
+  alert('📦 メガボックス開封！コイン 800枚 を獲得しました！');
+}
+
+const PASS_REWARDS = [
+  { tier: 1, type: 'coin', amount: 150, label: '🪙 コイン 150枚' },
+  { tier: 2, type: 'gem',  amount: 15,  label: '💎 エメラルド 15個' },
+  { tier: 3, type: 'coin', amount: 300, label: '🪙 コイン 300枚' },
+  { tier: 4, type: 'gem',  amount: 25,  label: '💎 エメラルド 25個' },
+  { tier: 5, type: 'coin', amount: 500, label: '🪙 コイン 500枚' },
+  { tier: 6, type: 'gem',  amount: 40,  label: '💎 エメラルド 40個' },
+  { tier: 7, type: 'coin', amount: 800, label: '🪙 コイン 800枚' },
+  { tier: 8, type: 'gem',  amount: 60,  label: '💎 エメラルド 60個' }
+];
+
+function openPassModal() {
+  const box = document.getElementById('passTrackList');
+  box.innerHTML = '';
+  const curTier = Math.floor((currentUser.tokens || 0) / 100) + 1;
+  PASS_REWARDS.forEach(r => {
+    const claimed = (currentUser.claimedTiers || []).includes(r.tier);
+    const unlocked = curTier >= r.tier;
+    const div = document.createElement('div');
+    div.className = 'item-card';
+    div.innerHTML = `
+      <div>
+        <span style="color:#facc15; font-size:13px;">ティア ${r.tier}</span>
+        <div style="font-size:14px;">${r.label}</div>
+      </div>
+      <div>
+        ${claimed
+          ? '<span style="color:#4ade80; font-size:12px;">✅ 受取済</span>'
+          : unlocked
+            ? `<button class="brawl-btn btn-yellow" style="padding:6px 12px; font-size:12px;" onclick="claimPassTier(${r.tier})">受け取る</button>`
+            : '<span style="color:#64748b; font-size:12px;">🔒 ロック中</span>'
+        }
+      </div>
+    `;
+    box.appendChild(div);
+  });
+  document.getElementById('passModal').classList.add('active');
+}
+
+function claimPassTier(tier) {
+  const r = PASS_REWARDS.find(x => x.tier === tier);
+  if (!r || (currentUser.claimedTiers || []).includes(tier)) return;
+  if (!currentUser.claimedTiers) currentUser.claimedTiers = [];
+  currentUser.claimedTiers.push(tier);
+  if (r.type === 'coin') currentUser.coins += r.amount;
+  if (r.type === 'gem') currentUser.gems += r.amount;
+  syncUserSave();
+  updateCurrencyUI();
+  openPassModal();
+  playTone(880, 'triangle', 0.15);
+}
+
+const TROPHY_REWARDS = [
+  { req: 1020, type: 'coin', amount: 200,  label: '🪙 コイン 200枚' },
+  { req: 1050, type: 'gem',  amount: 20,   label: '💎 エメラルド 20個' },
+  { req: 1100, type: 'coin', amount: 400,  label: '🪙 コイン 400枚' },
+  { req: 1200, type: 'gem',  amount: 35,   label: '💎 エメラルド 35個' },
+  { req: 1350, type: 'coin', amount: 700,  label: '🪙 コイン 700枚' },
+  { req: 1500, type: 'gem',  amount: 80,   label: '💎 エメラルド 80個' }
+];
+
+function openTrophyModal() {
+  const box = document.getElementById('trophyTrackList');
+  box.innerHTML = '';
+  TROPHY_REWARDS.forEach(r => {
+    const claimed = (currentUser.claimedTrophies || []).includes(r.req);
+    const unlocked = currentUser.trophies >= r.req;
+    const div = document.createElement('div');
+    div.className = 'item-card';
+    div.innerHTML = `
+      <div>
+        <span style="color:#facc15; font-size:13px;">🏆 ${r.req} トロフィー達成</span>
+        <div style="font-size:14px;">${r.label}</div>
+      </div>
+      <div>
+        ${claimed
+          ? '<span style="color:#4ade80; font-size:12px;">✅ 受取済</span>'
+          : unlocked
+            ? `<button class="brawl-btn btn-green" style="padding:6px 12px; font-size:12px;" onclick="claimTrophyReward(${r.req})">受け取る</button>`
+            : '<span style="color:#64748b; font-size:12px;">🔒 未達成</span>'
+        }
+      </div>
+    `;
+    box.appendChild(div);
+  });
+  document.getElementById('trophyModal').classList.add('active');
+}
+
+function claimTrophyReward(req) {
+  const r = TROPHY_REWARDS.find(x => x.req === req);
+  if (!r || (currentUser.claimedTrophies || []).includes(req)) return;
+  if (!currentUser.claimedTrophies) currentUser.claimedTrophies = [];
+  currentUser.claimedTrophies.push(req);
+  if (r.type === 'coin') currentUser.coins += r.amount;
+  if (r.type === 'gem') currentUser.gems += r.amount;
+  syncUserSave();
+  updateCurrencyUI();
+  openTrophyModal();
+  playTone(880, 'triangle', 0.15);
+}
+
+// ==========================================
+// 一般プレイヤー向け設定
+// ==========================================
+function openSettings() {
+  document.getElementById('pwChangeCard').style.display = (currentUser.isGuest || currentUser.isAdmin) ? 'none' : 'flex';
+  document.getElementById('settingsModal').classList.add('active');
+}
+function changeMyPassword() {
+  const newPw = document.getElementById('newUserPw').value.trim();
+  if (!newPw) { alert('新しいパスワードを入力してください'); return; }
+  currentUser.pw = newPw;
+  syncUserSave();
+  document.getElementById('newUserPw').value = '';
+  alert('パスワードを変更しました！');
 }
 
 // ==========================================
@@ -816,12 +1097,14 @@ function sendChatInput() {
 }
 
 // ==========================================
-// 要望・バグ報告 ＆ 管理者専用サイト（BAN・削除・作成）
+// 要望・バグ報告 ＆ 管理者専用機能
 // ==========================================
 function closeModals() {
   document.getElementById('feedbackModal').classList.remove('active');
-  document.getElementById('adminModal').classList.remove('active');
   document.getElementById('shopModal').classList.remove('active');
+  document.getElementById('settingsModal').classList.remove('active');
+  document.getElementById('passModal').classList.remove('active');
+  document.getElementById('trophyModal').classList.remove('active');
 }
 function openFeedback() {
   document.getElementById('feedbackModal').classList.add('active');
@@ -838,25 +1121,7 @@ function submitFeedback() {
 
   document.getElementById('fbMessage').value = '';
   closeModals();
-  alert('送信しました！管理者専用サイトに記録されました。');
-}
-
-function openAdmin() {
-  document.getElementById('adminPass').value = '';
-  document.getElementById('adminLoginView').style.display = 'flex';
-  document.getElementById('adminDashboardView').style.display = 'none';
-  document.getElementById('adminModal').classList.add('active');
-}
-function loginAdmin() {
-  if (document.getElementById('adminPass').value === 'admin123') {
-    document.getElementById('adminLoginView').style.display = 'none';
-    document.getElementById('adminDashboardView').style.display = 'flex';
-    renderAdminUsers();
-    renderAdminFeedback();
-    playTone(880, 'triangle', 0.12);
-  } else {
-    alert('パスワードが違います');
-  }
+  alert('送信しました！運営に記録されました。');
 }
 
 function adminCreateUser() {
@@ -864,9 +1129,10 @@ function adminCreateUser() {
   const pw = document.getElementById('admNewPw').value.trim();
   const studentNo = document.getElementById('admNewNo').value.trim();
   if (!id || !pw || !studentNo) { alert('すべて入力してください'); return; }
+  if (id === ADMIN_ID) { alert('管理者IDは作成できません'); return; }
   const db = getUsersDB();
   if (db[id]) { alert('そのIDは既に存在します'); return; }
-  db[id] = { id, pw, studentNo, banned: false, trophies: 1000, coins: 500, gems: 50, levels: {} };
+  db[id] = { id, pw, studentNo, banned: false, trophies: 1000, coins: 500, gems: 50, tokens: 0, claimedTiers: [], claimedTrophies: [], levels: {} };
   saveUsersDB(db);
   document.getElementById('admNewId').value = '';
   document.getElementById('admNewPw').value = '';
@@ -881,7 +1147,7 @@ function renderAdminUsers() {
   box.innerHTML = '';
   const keys = Object.keys(db);
   if (keys.length === 0) {
-    box.innerHTML = '<div style="color:#64748b; font-size:12px;">登録されたアカウントはありません。</div>';
+    box.innerHTML = '<div style="color:#64748b; font-size:13px;">登録されたアカウントはありません。</div>';
     return;
   }
   keys.forEach(k => {
@@ -890,15 +1156,15 @@ function renderAdminUsers() {
     div.className = 'item-card';
     div.innerHTML = `
       <div>
-        <div style="font-size:13px; color:${u.banned ? '#f87171' : '#fff'};">
+        <div style="font-size:14px; color:${u.banned ? '#f87171' : '#fff'};">
           ${u.banned ? '🚫 [BAN中] ' : '👤 '}<b>${u.id}</b> (番号: ${u.studentNo})
         </div>
-        <div style="font-size:10px; color:#94a3b8;">PS: ${u.pw} | 🪙${u.coins} 💎${u.gems}</div>
+        <div style="font-size:11px; color:#94a3b8;">PS: ${u.pw} | 🪙${u.coins} 💎${u.gems} 🏆${u.trophies}</div>
       </div>
-      <div style="display:flex; gap:4px;">
-        <button class="brawl-btn btn-green" style="padding:3px 7px; font-size:10px;" onclick="adminGiveGift('${u.id}')">+通貨</button>
-        <button class="brawl-btn ${u.banned ? 'btn-blue' : 'btn-yellow'}" style="padding:3px 7px; font-size:10px;" onclick="adminToggleBan('${u.id}')">${u.banned ? '解除' : 'BAN'}</button>
-        <button class="brawl-btn btn-red" style="padding:3px 7px; font-size:10px;" onclick="adminDeleteUser('${u.id}')">削除</button>
+      <div style="display:flex; gap:6px;">
+        <button class="brawl-btn btn-green" style="padding:4px 9px; font-size:11px;" onclick="adminGiveGift('${u.id}')">+通貨付与</button>
+        <button class="brawl-btn ${u.banned ? 'btn-blue' : 'btn-yellow'}" style="padding:4px 9px; font-size:11px;" onclick="adminToggleBan('${u.id}')">${u.banned ? 'BAN解除' : 'BANする'}</button>
+        <button class="brawl-btn btn-red" style="padding:4px 9px; font-size:11px;" onclick="adminDeleteUser('${u.id}')">削除</button>
       </div>
     `;
     box.appendChild(div);
@@ -925,10 +1191,6 @@ function adminGiveGift(id) {
   db[id].coins += 500;
   db[id].gems += 50;
   saveUsersDB(db);
-  if (currentUser && currentUser.id === id) {
-    currentUser = db[id];
-    updateCurrencyUI();
-  }
   renderAdminUsers();
 }
 
@@ -938,7 +1200,7 @@ function renderAdminFeedback() {
   const box = document.getElementById('adminFeedbackList');
   box.innerHTML = '';
   if (list.length === 0) {
-    box.innerHTML = '<div style="color:#64748b; text-align:center; padding:8px; font-size:12px;">報告はありません。</div>';
+    box.innerHTML = '<div style="color:#64748b; text-align:center; padding:8px; font-size:13px;">報告はありません。</div>';
     return;
   }
   list.forEach(item => {
@@ -946,10 +1208,10 @@ function renderAdminFeedback() {
     div.className = 'item-card';
     div.innerHTML = `
       <div>
-        <div style="font-size:10px; color:#facc15;">[${item.cat}] ${item.sender} (${item.time})</div>
-        <div style="font-size:12px;">${item.msg}</div>
+        <div style="font-size:11px; color:#facc15;">[${item.cat}] ${item.sender} (${item.time})</div>
+        <div style="font-size:13px;">${item.msg}</div>
       </div>
-      <button class="brawl-btn btn-red" style="padding:2px 6px; font-size:10px;" onclick="deleteFeedback(${item.id})">削除</button>
+      <button class="brawl-btn btn-red" style="padding:3px 8px; font-size:11px;" onclick="deleteFeedback(${item.id})">削除</button>
     `;
     box.appendChild(div);
   });
@@ -974,7 +1236,7 @@ function updateAdminBalance() {
 }
 
 // ==========================================
-// ゲームエンジン（リアルなタッチ照準＆ミサイル演出）
+// ゲームエンジン
 // ==========================================
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
@@ -1042,7 +1304,7 @@ function createFighter(name, brawler, lv, team, isBot, x, y) {
     hp: st.hp, maxHp: st.hp, baseAtk: st.atk,
     ammo: 3, maxAmmo: 3,
     superCharge: 0, gadgets: 3,
-    lastCombat: 0, shieldTimer: 0, speedBoost: 0,
+    lastCombat: 0, shieldTimer: 0, speedBoost: 0, stealthTimer: 0,
     gems: 0, kills: 0, damageDealt: 0,
     angle: team === 0 ? -Math.PI/2 : Math.PI/2,
     deadTimer: 0, pinText: '', pinTimer: 0, recoil: 0
@@ -1087,6 +1349,7 @@ function fireWeapon(f, angle, isSuper=false) {
     f.superCharge = 0;
   }
   f.lastCombat = Date.now();
+  f.stealthTimer = 0;
   f.angle = angle;
   f.recoil = isSuper ? 10 : 6;
   if (f === player) {
@@ -1096,7 +1359,18 @@ function fireWeapon(f, angle, isSuper=false) {
 
   const b = f.brawler;
 
-  // キムの必殺技：4方向一斉リアルミサイル
+  if (!isSuper && b.id === 'mortis') {
+    moveWithWalls(f, Math.cos(angle)*65, Math.sin(angle)*65);
+  }
+
+  if (isSuper && b.id === 'leon') {
+    f.stealthTimer = 240;
+    f.speedBoost = 240;
+    spawnParticles(f.x, f.y, '#06b6d4', 18, 5);
+    addFloatText(f.x, f.y - 30, 'ステルス!', '#06b6d4');
+    return;
+  }
+
   if (isSuper && b.id === 'kim') {
     for (let k = 0; k < 4; k++) {
       const a = angle + (Math.PI / 2) * k;
@@ -1112,15 +1386,24 @@ function fireWeapon(f, angle, isSuper=false) {
     return;
   }
 
-  if (isSuper && b.id === 'melody') {
+  if (isSuper && (b.id === 'melody' || b.id === 'poco')) {
+    const heal = b.id === 'poco' ? 3000 : 2500;
     entities.forEach(ally => {
       if (ally.team === f.team && ally.deadTimer <= 0) {
-        const heal = 2500;
         ally.hp = Math.min(ally.maxHp, ally.hp + heal);
         addFloatText(ally.x, ally.y - 30, `+${heal}`, '#4ade80');
         spawnParticles(ally.x, ally.y, '#4ade80', 12, 4);
       }
     });
+    return;
+  }
+
+  if (isSuper && b.id === 'jessie') {
+    spawnParticles(f.x, f.y, '#db2777', 18, 5);
+    for (let k = 0; k < 12; k++) {
+      const a = (Math.PI*2/12)*k;
+      bullets.push({ owner:f, team:f.team, x:f.x, y:f.y, vx:Math.cos(a)*10, vy:Math.sin(a)*10, dmg:800*adminAtkMult, life:30, r:8, color:'#db2777' });
+    }
     return;
   }
 
@@ -1150,8 +1433,8 @@ function fireWeapon(f, angle, isSuper=false) {
       dmg, life, r: b.id === 'kim' ? 10 : (isSuper ? 9 : 6),
       color: isSuper ? '#facc15' : b.color,
       isMissile: (b.id === 'kim'),
-      pierce: (isSuper && b.id === 'laser'),
-      lob: (b.id === 'bomber'),
+      pierce: (isSuper && (b.id === 'laser' || b.id === 'colt')),
+      lob: (b.id === 'bomber' || b.id === 'dyna'),
       breakWall: isSuper
     });
   }
@@ -1168,16 +1451,22 @@ function useGadget(f) {
     f.x = Math.max(50, Math.min(mapW-50, f.x + Math.cos(f.angle)*145));
     f.y = Math.max(50, Math.min(mapH-50, f.y + Math.sin(f.angle)*145));
     spawnParticles(f.x, f.y, '#38bdf8', 12, 4);
-    addFloatText(f.x, f.y-25, 'ジェット回避!', '#38bdf8');
-  } else if (id === 'gunner' || id === 'laser') {
+    addFloatText(f.x, f.y-25, 'ダッシュ!', '#38bdf8');
+  } else if (id === 'gunner' || id === 'laser' || id === 'mortis' || id === 'colt') {
     f.ammo = Math.min(3, f.ammo + 2);
     addFloatText(f.x, f.y-25, 'リロード!', '#facc15');
-  } else if (id === 'titan' || id === 'kenoh' || id === 'crow') {
+  } else if (id === 'titan' || id === 'primo' || id === 'crow' || id === 'nita') {
     f.shieldTimer = 180;
     addFloatText(f.x, f.y-25, 'バリア!', '#60a5fa');
-  } else if (id === 'melody') {
-    f.hp = Math.min(f.maxHp, f.hp + 1200);
-    addFloatText(f.x, f.y-25, '+1200', '#4ade80');
+  } else if (id === 'melody' || id === 'poco') {
+    f.hp = Math.min(f.maxHp, f.hp + 1300);
+    addFloatText(f.x, f.y-25, '+1300', '#4ade80');
+  } else if (id === 'spike' || id === 'dyna' || id === 'jessie') {
+    for (let k = 0; k < 10; k++) {
+      const a = (Math.PI*2/10)*k;
+      bullets.push({ owner:f, team:f.team, x:f.x, y:f.y, vx:Math.cos(a)*9, vy:Math.sin(a)*9, dmg:550*adminAtkMult, life:25, r:7, color:'#22c55e' });
+    }
+    addFloatText(f.x, f.y-25, 'ぜんほういはっしゃ!', '#22c55e');
   } else {
     f.speedBoost = 180;
     addFloatText(f.x, f.y-25, 'スピードUP!', '#f472b6');
@@ -1233,6 +1522,7 @@ function update() {
     }
     if (f.shieldTimer > 0) f.shieldTimer--;
     if (f.speedBoost > 0) f.speedBoost--;
+    if (f.stealthTimer > 0) f.stealthTimer--;
     if (f.pinTimer > 0) f.pinTimer--;
 
     if (gameMode === 'showdown' && Math.hypot(f.x - mapW/2, f.y - mapH/2) > gasRadius) {
@@ -1256,7 +1546,7 @@ function update() {
     } else {
       let target = null, bestD = 9999;
       entities.forEach(o => {
-        if (o.team !== f.team && o.deadTimer <= 0) {
+        if (o.team !== f.team && o.deadTimer <= 0 && o.stealthTimer <= 0) {
           const d = Math.hypot(o.x - f.x, o.y - f.y);
           if (d < bestD) { bestD = d; target = o; }
         }
@@ -1292,7 +1582,6 @@ function update() {
     const b = bullets[i];
     b.x += b.vx; b.y += b.vy; b.life--;
 
-    // ミサイルの推進煙トレイル
     if (b.isMissile) {
       particles.push({
         x: b.x - b.vx*1.1, y: b.y - b.vy*1.1,
@@ -1423,11 +1712,13 @@ function endMatch(title) {
     currentUser.trophies += 8;
     currentUser.coins += 60;
     currentUser.gems += 5;
-    document.getElementById('rewardText').textContent = '報酬: +8 🏆 / +60 🪙 / +5 💎';
+    currentUser.tokens = (currentUser.tokens || 0) + 50;
+    document.getElementById('rewardText').textContent = '報酬: +8 🏆 / +60 🪙 / +5 💎 / +50 トークン';
     playTone(880, 'square', 0.3);
   } else {
     currentUser.coins += 15;
-    document.getElementById('rewardText').textContent = '参加報酬: +15 🪙';
+    currentUser.tokens = (currentUser.tokens || 0) + 20;
+    document.getElementById('rewardText').textContent = '参加報酬: +15 🪙 / +20 トークン';
   }
   syncUserSave();
   updateCurrencyUI();
@@ -1504,13 +1795,12 @@ function draw() {
   entities.forEach(f => {
     if (f.deadTimer > 0) return;
     const inBush = bushes.some(b => Math.hypot(b.x - f.x, b.y - f.y) < b.r);
-    if (inBush && f.team !== player.team) return;
+    if ((inBush || f.stealthTimer > 0) && f.team !== player.team) return;
 
     ctx.save();
-    if (inBush) ctx.globalAlpha = 0.52;
+    if (inBush || f.stealthTimer > 0) ctx.globalAlpha = 0.48;
 
-    // 照準ガイドライン（タッチドラッグ中は射程フル表示、通常時は向きガイド）
-    if (f === player) {
+    if (f === player && showAimGuide) {
       const isAiming = aimDrag.active && !aimDrag.cancel;
       const aimAng = isAiming ? aimDrag.angle : f.angle;
       const aimLen = isAiming ? f.brawler.range : 140;
@@ -1525,7 +1815,6 @@ function draw() {
       ctx.stroke();
     }
 
-    // 足元リング＆向き矢印
     ctx.beginPath(); ctx.arc(f.x, f.y + 6, 25, 0, Math.PI*2);
     ctx.strokeStyle = f.team === player.team ? '#38bdf8' : '#ef4444';
     ctx.lineWidth = 4; ctx.stroke();
@@ -1542,7 +1831,6 @@ function draw() {
     const rx = f.x - Math.cos(f.angle) * f.recoil;
     const ry = f.y - Math.sin(f.angle) * f.recoil;
 
-    // 武器バレル
     ctx.save();
     ctx.translate(rx, ry);
     ctx.rotate(f.angle);
@@ -1552,7 +1840,6 @@ function draw() {
     ctx.strokeRect(10, -7, f.brawler.id === 'kim' ? 22 : 17, 14);
     ctx.restore();
 
-    // 本体
     ctx.fillStyle = f.brawler.color;
     ctx.beginPath(); ctx.arc(rx, ry, 22, 0, Math.PI*2); ctx.fill();
     ctx.strokeStyle = '#000'; ctx.lineWidth = 3.5; ctx.stroke();
@@ -1565,14 +1852,12 @@ function draw() {
     ctx.font = '22px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(f.brawler.icon, rx, ry);
 
-    // 名前・レベル
     ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif';
     ctx.strokeStyle = '#000'; ctx.lineWidth = 3;
     const label = `Lv.${f.lv} ${f.name}${f.gems > 0 ? ' 💎'+f.gems : ''}`;
     ctx.strokeText(label, f.x, f.y - 45);
     ctx.fillText(label, f.x, f.y - 45);
 
-    // HPバー
     ctx.fillStyle = '#000'; ctx.fillRect(f.x - 26, f.y - 36, 52, 8);
     ctx.fillStyle = f.team === player.team ? '#4ade80' : '#ef4444';
     ctx.fillRect(f.x - 25, f.y - 35, 50 * Math.max(0, f.hp / f.maxHp), 6);
@@ -1595,14 +1880,12 @@ function draw() {
     ctx.restore();
   });
 
-  // リアルミサイル＆弾丸描画
   bullets.forEach(b => {
     if (b.isMissile) {
       ctx.save();
       ctx.translate(b.x, b.y);
       ctx.rotate(Math.atan2(b.vy, b.vx));
 
-      // 噴射炎（オレンジ＆黄色）
       ctx.fillStyle = '#f97316';
       ctx.beginPath();
       ctx.moveTo(-14, -5);
@@ -1611,7 +1894,6 @@ function draw() {
       ctx.closePath();
       ctx.fill();
 
-      // ミサイル本体（メタリックボディ＋尾翼）
       ctx.fillStyle = '#334155';
       ctx.strokeStyle = '#000'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(-15, -8); ctx.lineTo(-8, -4); ctx.lineTo(-8, 4); ctx.lineTo(-15, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -1619,7 +1901,6 @@ function draw() {
       ctx.fillStyle = '#e2e8f0';
       ctx.beginPath(); ctx.roundRect(-12, -5, 22, 10, 3); ctx.fill(); ctx.stroke();
 
-      // 赤い弾頭コーン
       ctx.fillStyle = '#ef4444';
       ctx.beginPath(); ctx.moveTo(10, -5); ctx.lineTo(19, 0); ctx.lineTo(10, 5); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.restore();
@@ -1630,7 +1911,6 @@ function draw() {
     }
   });
 
-  // 爆風ショックウェーブ
   shockwaves.forEach(sw => {
     ctx.save();
     ctx.strokeStyle = `rgba(251, 146, 60, ${sw.alpha})`;
@@ -1658,7 +1938,6 @@ function draw() {
   ctx.restore();
 }
 
-// キーボード＆マウス
 window.addEventListener('keydown', e => {
   keys[e.code] = true;
   if (!player) return;
@@ -1679,9 +1958,6 @@ canvas.addEventListener('mousedown', e => {
 });
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 
-// ==========================================
-// 本家風リアルタッチ操作（ドラッグ照準＆離して発射）
-// ==========================================
 const joyZone = document.getElementById('joyZone');
 const joyKnob = document.getElementById('joyKnob');
 joyZone.addEventListener('touchstart', e => { e.preventDefault(); joy.active = true; updateJoy(e.changedTouches[0]); });
@@ -1701,7 +1977,7 @@ function updateJoy(t) {
 function autoAimAngle() {
   let nearest = null, minD = 9999;
   entities.forEach(o => {
-    if (o.team !== player.team && o.deadTimer <= 0) {
+    if (o.team !== player.team && o.deadTimer <= 0 && o.stealthTimer <= 0) {
       const d = Math.hypot(o.x - player.x, o.y - player.y);
       if (d < minD) { minD = d; nearest = o; }
     }
